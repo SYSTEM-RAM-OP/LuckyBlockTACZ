@@ -442,6 +442,73 @@ public class LuckyBlockLoot {
         return snapshot().all.size();
     }
 
+    public static Map<Rarity, Integer> rarityDistribution() {
+        Snapshot snapshot = snapshot();
+        Map<Rarity, Integer> distribution = new EnumMap<>(Rarity.class);
+        for (Rarity rarity : Rarity.ORDERED) {
+            distribution.put(rarity, snapshot.bucket(rarity).size());
+        }
+        return distribution;
+    }
+
+    public static List<String> keys(@Nullable Rarity rarity) {
+        Snapshot snapshot = snapshot();
+        List<String> result = new ArrayList<>();
+        if (rarity == null) {
+            for (LootSet set : snapshot.all) {
+                if (set.key != null) result.add(set.key);
+            }
+        } else {
+            for (LootSet set : snapshot.bucket(rarity)) {
+                if (set.key != null) result.add(set.key);
+            }
+        }
+        return result;
+    }
+
+    public static void giveTo(ServerPlayer player, int sets) {
+        if (player == null) return;
+        dropSets(player.level(), player.blockPosition(), player, sets);
+    }
+
+    public static void dropSets(Level level, BlockPos pos, @Nullable ServerPlayer player, int sets) {
+        if (level.isClientSide()) return;
+        Snapshot snapshot = snapshot();
+        if (snapshot.all.isEmpty()) return;
+        RandomSource random = level.random;
+        double scatter = Math.max(0.0D, LuckyBlockConfig.doubleOf(LuckyBlockConfig.SCATTER_RADIUS));
+        List<LootSet> chosen = pickDistinct(snapshot, random, Math.max(1, sets));
+        for (LootSet set : chosen) {
+            for (LootEntry entry : set.entries) {
+                spawnItem(level, pos, entry, scatter);
+            }
+        }
+        if (player != null) {
+            awardDropAdvancements(player, chosen);
+        }
+    }
+
+    private static List<LootSet> pickDistinct(Snapshot snapshot, RandomSource random, int wanted) {
+        List<LootSet> chosen = new ArrayList<>();
+        int attempts = 0;
+        int maxAttempts = Math.max(8, wanted * 8);
+        while (chosen.size() < wanted && attempts < maxAttempts) {
+            attempts++;
+            LootSet candidate = pick(snapshot, random, -1);
+            if (candidate == null) break;
+            boolean duplicate = false;
+            for (LootSet picked : chosen) {
+                if (picked == candidate) {
+                    duplicate = true;
+                    break;
+                }
+            }
+            if (!duplicate) chosen.add(candidate);
+            if (chosen.size() >= snapshot.all.size()) break;
+        }
+        return chosen;
+    }
+
     private static Snapshot snapshot() {
         Snapshot current = CACHE;
         if (current == null) {
@@ -606,42 +673,8 @@ public class LuckyBlockLoot {
     }
 
     public static void dropRandomGunAndAmmo(Level level, BlockPos pos, @Nullable ServerPlayer player) {
-        if (level.isClientSide()) return;
         if (!LuckyBlockConfig.boolOf(LuckyBlockConfig.DROP_ENABLED)) return;
-
-        Snapshot snapshot = snapshot();
-        if (snapshot.all.isEmpty()) return;
-
-        RandomSource random = level.random;
-        int wanted = Math.max(1, LuckyBlockConfig.intOf(LuckyBlockConfig.DROP_SETS_PER_BREAK));
-        double scatter = Math.max(0.0D, LuckyBlockConfig.doubleOf(LuckyBlockConfig.SCATTER_RADIUS));
-
-        List<LootSet> chosen = new ArrayList<>();
-        int attempts = 0;
-        int maxAttempts = Math.max(8, wanted * 8);
-        while (chosen.size() < wanted && attempts < maxAttempts) {
-            attempts++;
-            LootSet candidate = pick(snapshot, random, -1);
-            if (candidate == null) break;
-            boolean duplicate = false;
-            for (LootSet picked : chosen) {
-                if (picked == candidate) {
-                    duplicate = true;
-                    break;
-                }
-            }
-            if (!duplicate) chosen.add(candidate);
-            if (chosen.size() >= snapshot.all.size()) break;
-        }
-
-        for (LootSet set : chosen) {
-            for (LootEntry entry : set.entries) {
-                spawnItem(level, pos, entry, scatter);
-            }
-        }
-        if (player != null) {
-            awardDropAdvancements(player, chosen);
-        }
+        dropSets(level, pos, player, Math.max(1, LuckyBlockConfig.intOf(LuckyBlockConfig.DROP_SETS_PER_BREAK)));
     }
 
     public static void dropJackpot(Level level, BlockPos pos) {
