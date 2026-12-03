@@ -9,7 +9,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -38,6 +37,5 @@ public class LuckyblocktaczMod {
 		LuckyblocktaczModTabs.REGISTRY.register(modEventBus);
 		GLM.register(modEventBus);
 		LuckyBlockEntityTypes.REGISTRY.register(modEventBus);
-		NeoForge.EVENT_BUS.register(this);
 	}
 }
