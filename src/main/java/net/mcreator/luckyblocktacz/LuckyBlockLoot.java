@@ -705,6 +705,39 @@ public class LuckyBlockLoot {
         if (epic) LuckyAdvancements.award(player, "first_epic");
     }
 
+    private static final java.util.Map<String, String> FIRE_MODE_CACHE = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static void applyDefaultFireMode(CompoundTag tag) {
+        if (!tag.contains("GunId") || tag.contains("GunFireMode")) {
+            return;
+        }
+        tag.putString("GunFireMode", defaultFireMode(tag.getString("GunId")));
+    }
+
+    private static String defaultFireMode(String gunId) {
+        String cached = FIRE_MODE_CACHE.get(gunId);
+        if (cached != null) {
+            return cached;
+        }
+        String mode = "SEMI";
+        try {
+            Class<?> api = Class.forName("com.tacz.guns.api.TimelessAPI");
+            Object found = api.getMethod("getCommonGunIndex", net.minecraft.resources.ResourceLocation.class)
+                    .invoke(null, net.minecraft.resources.ResourceLocation.tryParse(gunId));
+            if (found instanceof java.util.Optional<?> optional && optional.isPresent()) {
+                Object index = optional.get();
+                Object data = index.getClass().getMethod("getGunData").invoke(index);
+                Object modes = data.getClass().getMethod("getFireModeSet").invoke(data);
+                if (modes instanceof java.util.List<?> list && !list.isEmpty() && list.get(0) != null) {
+                    mode = list.get(0).toString();
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        FIRE_MODE_CACHE.put(gunId, mode);
+        return mode;
+    }
+
     private static void spawnItem(Level level, BlockPos pos, LootEntry entry, double scatter) {
         spawnItem(level, pos, entry.baseItem, entry.nbtString, entry.count, scatter);
     }
@@ -719,6 +752,7 @@ public class LuckyBlockLoot {
         if (nbtString != null && !nbtString.isEmpty()) {
             try {
                 CompoundTag tag = net.minecraft.nbt.TagParser.parseTag(nbtString);
+                applyDefaultFireMode(tag);
                 stack.setTag(tag);
             } catch (Exception e) {
                 e.printStackTrace();
