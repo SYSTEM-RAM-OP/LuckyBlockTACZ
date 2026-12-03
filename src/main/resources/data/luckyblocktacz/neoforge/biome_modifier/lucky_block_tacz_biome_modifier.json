@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "luckyblocktacz:lucky_block_tacz"
+  ],
+  "step": "underground_ores"
+}
