@@ -72,3 +72,12 @@ jar {
         ])
     }
 }
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            artifactId = mod_id
+        }
+    }
+}
