@@ -2,7 +2,7 @@
   "parent": "luckyblocktacz:first_epic",
   "display": {
     "icon": {
-      "item": "luckyblocktacz:lucky_block_tacz"
+      "id": "luckyblocktacz:lucky_block_tacz"
     },
     "title": {
       "translate": "advancements.luckyblocktacz.jackpot.title"

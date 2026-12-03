@@ -2,7 +2,7 @@
   "parent": "luckyblocktacz:jackpot",
   "display": {
     "icon": {
-      "item": "luckyblocktacz:lucky_block_tacz"
+      "id": "luckyblocktacz:lucky_block_tacz"
     },
     "title": {
       "translate": "advancements.luckyblocktacz.collector.title"
