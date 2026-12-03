@@ -6,7 +6,7 @@ logoFile="logo.png"
 
 [[mods]]
 modId="luckyblocktacz"
-version="1.0.1"
+version="1.0.2"
 displayName="LuckyBlockTACZ"
 displayURL="https://blo-g.us.ci"
 credits="Special thanks to the TACZ development team for their amazing mod."
@@ -31,19 +31,5 @@ side="BOTH"
 modId="tacz"
 type="REQUIRED"
 versionRange="[1.2.0,)"
-ordering="NONE"
-side="BOTH"
-
-[[dependencies.luckyblocktacz]]
-modId="lrtactical"
-type="OPTIONAL"
-versionRange="[0,)"
-ordering="NONE"
-side="BOTH"
-
-[[dependencies.luckyblocktacz]]
-modId="delta_wt"
-type="OPTIONAL"
-versionRange="[0,)"
 ordering="NONE"
 side="BOTH"
