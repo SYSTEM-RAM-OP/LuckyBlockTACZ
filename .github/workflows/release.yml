@@ -61,7 +61,7 @@ jobs:
           body_path: .github/release_body.md
           files: build/libs/luckyblocktacz-*.jar
           draft: false
-          prerelease: true
+          prerelease: false
 
       - name: Build on JitPack
         run: |
@@ -92,7 +92,7 @@ jobs:
           files: build/libs/luckyblocktacz-*.jar
           name: LuckyBlockTACZ ${{ steps.refs.outputs.version }} (NeoForge 1.21.1)
           version: ${{ steps.refs.outputs.label }}
-          version-type: beta
+          version-type: release
           changelog-file: .github/release_body.md
           loaders: neoforge
           game-versions: 1.21.1
