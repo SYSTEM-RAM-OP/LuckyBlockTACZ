@@ -1,83 +1,77 @@
-## LuckyBlock TACZ 1.0.5
+# LuckyBlock TACZ 1.0.6
 
 **Minecraft 1.20.1 · Forge**
-
-### Overview
-
-LuckyBlock TACZ is a lightweight lucky-block add-on for TaCZ. It does **not** require the original Lucky Block mod. Break the block to roll a random TaCZ firearm together with perfectly matched ammo, ready to fire, no mismatches.
-
-### Added
-
-- **Config file with hot reload.** A new `config/luckyblocktacz-common.toml` exposes every tuning knob: per-tier drop chances, per-rarity weights, how many drop sets per break, scatter radius, jackpot trigger and reward, advancement toggles, and render options. Edit the file and it applies automatically, or run `/lbtacz reload` (op level 2) to refresh the cached loot table without restarting.
-- **Five rarity tiers with two-layer weighting.** Drops are now rolled in two passes — first a tier (1–4), then a rarity inside that tier. Default distribution: Common 44.0%, Uncommon 32.1%, Rare 17.0%, Epic 5.9%, Legendary 1.0%. All tunable in the config. Gun + ammo + attachment bundles still drop together in a single tick, never mismatched.
-- **Multi-block jackpot.** Breaking several lucky blocks within a short window inside a small radius triggers a jackpot that drops 6 top-tier sets. Configurable threshold, radius, window and reward. A server-wide announcement and a level-up sound play when it fires.
-- **Advancements.** Five new achievements — 幸运方块 TACZ (root), First Gun, First Epic, Jackpot and Collector (break 100 blocks) — fully localized in both English and Chinese.
-- **Block-entity renderer.** The block now hosts a block entity that renders a slowly spinning, gently bobbing lucky-block item floating in the middle of the block, purely client-side.
-
-### Improved
-
-- Empty-drop protection: every weighted pool falls back gracefully (re-normalize, then skip to the next non-empty rarity bucket) instead of dropping nothing or throwing.
-
-### Carried over from 1.0.4
-
-70 guns with matched ammo, 117 individual attachments, 50 gun + ammo + attachment bundles, consumables with Green Grape Tactical Gear, the 11 Delta WT knives, underground ore generation (Y 60–120), ~24 chest loot tables at 10% chance, a 9-dirt crafting recipe, Simplified Chinese localization, and the reworked stone-brick shrine structure.
-
-### Requirements
-
-- **Required**: TaCZ (`tacz`) 1.2.0
-- **Optional**: Green Grape Tactical Gear (`lrtactical`)
-- **Optional**: Delta WT (`delta_wt`)
-
-### Update
-
-Replace the old jar in your `mods` folder with `LuckyBlockTACZ-1.0.5.jar` and restart the game. On your first launch a default `config/luckyblocktacz-common.toml` is generated.
-
-### Maven (for developers)
-
-```gradle
-repositories { maven { url "https://jitpack.io" } }
-dependencies { implementation "com.github.SYSTEM-RAM-OP:LuckyBlockTACZ:1.0.5" }
-```
 
 ---
 
-## LuckyBlock TACZ 1.0.5（中文）
+## English
 
-**Minecraft 1.20.1 · Forge**
+### Overview
 
-### 模组简介
+LuckyBlock TACZ is a lightweight lucky-block add-on for TaCZ. It does **not** require the original Lucky Block mod. Break the block to roll a random TaCZ firearm together with perfectly matched ammo, ready to fire — no mismatches.
 
-LuckyBlock TACZ 是一个轻量级的 TaCZ 幸运方块模组，**不依赖原版 Lucky Block 模组**。挖开幸运方块，随机获得一把 TaCZ 枪械，并同时掉落与之口径完全匹配的弹药，开箱即射，不会枪弹错配。
+### Fixed
 
-### 1.0.5 新增
+- **Guns no longer spawn stuck in semi-auto.** Every dropped gun used to arrive in semi-auto mode regardless of its real fire mode, and only worked normally after you cycled the fire selector by hand. TaCZ keeps the fire mode in the `GunFireMode` tag and falls back to `UNKNOWN` — which it treats as semi-auto — when the tag is absent. Drops now write the gun's own default fire mode (the first entry of its `fire_mode` list from the gun pack data), so an AK47 arrives in full auto and a bolt-action rifle arrives in semi-auto. The result is cached per gun ID.
+- **The floating item in the block no longer disappears.** The renderer relied on the default block-entity visibility of 64 blocks, so the spinning item could be culled while you were still looking straight at the block; toggling the render option off and on forced it back. The renderer now uses an explicit 256-block view distance with its own distance check.
 
-- **配置文件 + 热重载。** 新增 `config/luckyblocktacz-common.toml`，把所有可调参数都暴露出来：各 tier 掉落概率、各稀有度权重、每次破坏掉几组、散落半径、大奖触发条件与奖励、进度开关、渲染开关。改完文件自动生效；也可以执行 `/lbtacz reload`（OP 等级 2）立刻刷新缓存战利品表，无需重启游戏。
-- **五档稀有度 + 两层加权。** 掉落改为两层抽取——先抽 tier（1–4），再在该 tier 内抽稀有度。默认分布：Common 44.0%、Uncommon 32.1%、Rare 17.0%、Epic 5.9%、Legendary 1.0%，全部可在配置里调整。「枪 + 弹药 + 配件」仍在一个 tick 内一起掉落，绝不枪弹错配。
-- **多方块大奖。** 在很短的时间窗口内、很小的范围内连续挖开多个幸运方块，即可触发大奖，一次掉落 6 组最高 tier 奖励。阈值、范围、时间窗、奖励数量都可在配置里调整。触发时全服公告并播放升级音效。
-- **进度（成就）。** 新增五个进度——幸运方块 TACZ（根）、第一把枪、第一件史诗、大奖、收藏家（累计挖 100 块）——中英双语完整本地化。
-- **方块实体渲染。** 方块现在带一个方块实体，在方块正中央渲染一个缓缓自转、微微上下浮动的幸运方块物品，纯客户端表现，不影响服务器。
+### Added
 
-### 1.0.5 改进
+- **`/lbtacz` command tree.** `info`, `reload` (op 2), `stats` (op 2), `give <targets> [sets]` (op 2) and `list [rarity]` (op 2). `/lbtacz reload` refreshes the cached loot table without a restart.
+- **Command extension API for other mods.** `LuckyBlockApi.registerCommandExtension(String ownerModId, CommandExtension extension)` lets any mod attach its own subcommands under `/lbtacz`, and `LuckyBlockApi` also exposes loot-set counts, the rarity distribution, a reload hook and a random-drop giver. Registering twice under the same owner throws, so collisions are caught at startup instead of silently overwriting.
 
-- 空掉落防护：每个加权池都做了优雅回退（归一化后跳到下一个非空稀有度桶），宁可换奖品也绝不掉出空气或抛异常。
+### Carried over from 1.0.5
 
-### 沿用 1.0.4 的能力
+Config file with hot reload, five rarity tiers with two-layer weighting, multi-block jackpot, five advancements, block-entity renderer.
 
-70 把枪械 + 配套弹药、117 种单件附件、50 组「枪 + 弹药 + 附件」三件套、绿葡萄战术装备消耗品、11 把三角洲近战刀、地下矿脉生成（Y 60–120）、约 24 种箱子 10% 概率开出、9 个泥土合成配方、简体中文语言文件、重做后的石砖神殿结构。
+### Carried over from earlier versions
 
-### 前置依赖
+70 guns with matched ammo, 129 attachments (117 individual plus 50 gun + ammo + attachment bundles), consumables and melee weapons from Green Grape Tactical Gear, the 11 Delta WT knives, underground ore generation (Y 60–120), roughly 24 chest loot tables at 10% chance, a 9-dirt crafting recipe, a stone-brick shrine structure, and Simplified Chinese localization.
 
-- **必须**：TaCZ（`tacz`），版本 1.2.0
-- **可选**：绿葡萄战术装备（`lrtactical`）
-- **可选**：Delta WT（`delta_wt`）
+### Requirements
 
-### 更新方法
+- Minecraft 1.20.1
+- Forge 47.1.3 or newer
+- **TaCZ 1.2.0 or newer** (required)
+- Green Grape Tactical Gear and Delta WT are optional — drops fall back gracefully when they are missing
 
-用本页的 `LuckyBlockTACZ-1.0.5.jar` 替换 `mods` 目录中的旧版本，重启游戏。首次启动会自动生成默认的 `config/luckyblocktacz-common.toml`。
+### Installing
 
-### 开发参考（Maven）
+Drop the jar into your `mods` folder alongside TaCZ. On an existing world no reset is needed.
 
-```gradle
-repositories { maven { url "https://jitpack.io" } }
-dependencies { implementation "com.github.SYSTEM-RAM-OP:LuckyBlockTACZ:1.0.5" }
-```
+---
+
+## 中文
+
+### 简介
+
+LuckyBlock TACZ 是一个轻量的 TaCZ 幸运方块附属模组，**不需要**原版幸运方块模组。挖掉方块即可随机掉落一把 TaCZ 枪械，连同完全匹配的弹药一起掉落，拿到就能开火，不会出现枪弹不匹配。
+
+### 修复
+
+- **枪械不再默认卡在单发。** 以前掉落的枪无论真实开火模式是什么，都表现为单发，必须手动切一次开火模式才恢复正常。TaCZ 把开火模式存在 `GunFireMode` 标签里，标签缺失时会退回 `UNKNOWN`，而它把 `UNKNOWN` 当成半自动处理。现在掉落时直接写入枪械自身的默认开火模式（取自枪包数据里 `fire_mode` 列表的第一项），所以 AK47 掉落即全自动、栓动步枪掉落即单发。结果按枪械 ID 缓存。
+- **方块中间的悬浮物品不再消失。** 渲染器此前依赖方块实体默认的 64 格可见距离，导致你明明正对着方块，悬浮枪也可能被裁掉不画；把渲染选项关掉再打开就会强制恢复。现在渲染器改用显式的 256 格可见距离，并自带距离判定。
+
+### 新增
+
+- **`/lbtacz` 命令树。** 含 `info`、`reload`（权限 2）、`stats`（权限 2）、`give <目标> [组数]`（权限 2）、`list [稀有度]`（权限 2）。`/lbtacz reload` 可在不重启的情况下刷新掉落缓存。
+- **给其他模组的命令注册 API。** `LuckyBlockApi.registerCommandExtension(String ownerModId, CommandExtension extension)` 允许任何模组在 `/lbtacz` 下挂载自己的子命令；`LuckyBlockApi` 另外开放了掉落组数量、稀有度分布、重载钩子和随机掉落发放。同一 owner 重复注册会直接抛异常，冲突在启动时就会暴露，而不是被静默覆盖。
+
+### 沿用 1.0.5
+
+带热重载的配置文件、五档稀有度两层加权、多方块大奖、五个进度、方块实体渲染。
+
+### 沿用更早版本
+
+70 把枪械与匹配弹药、129 个配件（117 个单件 + 50 组「枪 + 弹 + 配件」套装）、绿葡萄战术装备的消耗品与近战武器、11 把三角洲刀、地下矿脉生成（Y 60–120）、约 24 个箱子战利品表 10% 概率、9 个泥土的合成配方、石砖神殿结构、简体中文语言文件。
+
+### 前置要求
+
+- Minecraft 1.20.1
+- Forge 47.1.3 或更高
+- **TaCZ 1.2.0 或更高**（必需）
+- 绿葡萄战术装备与三角洲为可选，缺失时对应掉落会自动跳过
+
+### 安装
+
+把 jar 与 TaCZ 一起放进 `mods` 文件夹即可。已有存档无需重置。
