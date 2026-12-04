@@ -706,6 +706,7 @@ public class LuckyBlockLoot {
     }
 
     private static final java.util.Map<String, String> FIRE_MODE_CACHE = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final java.util.Map<String, Integer> AMMO_STACK_CACHE = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static void applyDefaultFireMode(CompoundTag tag) {
         if (!tag.contains("GunId") || tag.contains("GunFireMode")) {
@@ -738,6 +739,40 @@ public class LuckyBlockLoot {
         return mode;
     }
 
+    private static void applyAmmoStackSize(ItemStack stack, CompoundTag tag) {
+        if (!tag.contains("AmmoId")) {
+            return;
+        }
+        int size = ammoStackSize(tag.getString("AmmoId"));
+        stack.set(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, size);
+        if (stack.getCount() > size) {
+            stack.setCount(size);
+        }
+    }
+
+    private static int ammoStackSize(String ammoId) {
+        Integer cached = AMMO_STACK_CACHE.get(ammoId);
+        if (cached != null) {
+            return cached;
+        }
+        int size = 1;
+        try {
+            Class<?> api = Class.forName("com.tacz.guns.api.TimelessAPI");
+            Object found = api.getMethod("getCommonAmmoIndex", net.minecraft.resources.ResourceLocation.class)
+                    .invoke(null, net.minecraft.resources.ResourceLocation.tryParse(ammoId));
+            if (found instanceof java.util.Optional<?> optional && optional.isPresent()) {
+                Object index = optional.get();
+                Object value = index.getClass().getMethod("getStackSize").invoke(index);
+                if (value instanceof Integer stackSize && stackSize > 0) {
+                    size = stackSize;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        AMMO_STACK_CACHE.put(ammoId, size);
+        return size;
+    }
+
     private static void spawnItem(Level level, BlockPos pos, LootEntry entry, double scatter) {
         spawnItem(level, pos, entry.baseItem, entry.nbtString, entry.count, scatter);
     }
@@ -754,6 +789,7 @@ public class LuckyBlockLoot {
                 CompoundTag tag = net.minecraft.nbt.TagParser.parseTag(nbtString);
                 applyDefaultFireMode(tag);
                 stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
+                applyAmmoStackSize(stack, tag);
             } catch (Exception e) {
                 e.printStackTrace();
             }

@@ -10,6 +10,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import net.mcreator.luckyblocktacz.block.entity.LuckyBlockEntity;
 import net.mcreator.luckyblocktacz.config.LuckyBlockConfig;
@@ -19,6 +21,21 @@ public class LuckyBlockRenderer implements BlockEntityRenderer<LuckyBlockEntity>
 
 	public LuckyBlockRenderer(ItemRenderer itemRenderer) {
 		this.itemRenderer = itemRenderer;
+	}
+
+	@Override
+	public boolean shouldRender(LuckyBlockEntity be, Vec3 cameraPos) {
+		return Vec3.atCenterOf(be.getBlockPos()).closerThan(cameraPos, getViewDistance());
+	}
+
+	@Override
+	public int getViewDistance() {
+		return 256;
+	}
+
+	@Override
+	public AABB getRenderBoundingBox(LuckyBlockEntity be) {
+		return new AABB(be.getBlockPos()).inflate(1.0D);
 	}
 
 	@Override
