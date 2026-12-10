@@ -744,10 +744,10 @@ public class LuckyBlockLoot {
             return;
         }
         int size = ammoStackSize(tag.getString("AmmoId"));
-        stack.set(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, size);
-        if (stack.getCount() > size) {
-            stack.setCount(size);
+        if (size <= 0) {
+            return;
         }
+        stack.set(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, size);
     }
 
     private static int ammoStackSize(String ammoId) {
@@ -755,7 +755,7 @@ public class LuckyBlockLoot {
         if (cached != null) {
             return cached;
         }
-        int size = 1;
+        int size = 0;
         try {
             Class<?> api = Class.forName("com.tacz.guns.api.TimelessAPI");
             Object found = api.getMethod("getCommonAmmoIndex", net.minecraft.resources.ResourceLocation.class)
@@ -764,12 +764,14 @@ public class LuckyBlockLoot {
                 Object index = optional.get();
                 Object value = index.getClass().getMethod("getStackSize").invoke(index);
                 if (value instanceof Integer stackSize && stackSize > 0) {
-                    size = stackSize;
+                    size = Math.min(stackSize, net.minecraft.world.item.Item.ABSOLUTE_MAX_STACK_SIZE);
                 }
             }
         } catch (Throwable ignored) {
         }
-        AMMO_STACK_CACHE.put(ammoId, size);
+        if (size > 0) {
+            AMMO_STACK_CACHE.put(ammoId, size);
+        }
         return size;
     }
 
@@ -782,25 +784,35 @@ public class LuckyBlockLoot {
     }
 
     private static void spawnItem(Level level, BlockPos pos, String itemId, String nbtString, int count, double scatter) {
-        ItemStack stack = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.tryParse(itemId)));
-        stack.setCount(count);
+        ItemStack template = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.tryParse(itemId)));
         if (nbtString != null && !nbtString.isEmpty()) {
             try {
                 CompoundTag tag = net.minecraft.nbt.TagParser.parseTag(nbtString);
                 applyDefaultFireMode(tag);
-                stack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
-                applyAmmoStackSize(stack, tag);
+                template.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(tag));
+                applyAmmoStackSize(template, tag);
             } catch (Exception e) {
                 e.printStackTrace();
             }
         }
-        double offsetX = 0.0D;
-        double offsetZ = 0.0D;
-        if (scatter > 0.0D) {
-            offsetX = (level.random.nextDouble() * 2.0D - 1.0D) * scatter;
-            offsetZ = (level.random.nextDouble() * 2.0D - 1.0D) * scatter;
+        int max = template.getMaxStackSize();
+        if (max <= 0) {
+            max = 1;
         }
-        ItemEntity itemEntity = new ItemEntity(level, pos.getX() + 0.5D + offsetX, pos.getY() + 0.5D, pos.getZ() + 0.5D + offsetZ, stack);
-        level.addFreshEntity(itemEntity);
+        int remaining = count;
+        while (remaining > 0) {
+            int size = Math.min(remaining, max);
+            ItemStack stack = template.copy();
+            stack.setCount(size);
+            double offsetX = 0.0D;
+            double offsetZ = 0.0D;
+            if (scatter > 0.0D) {
+                offsetX = (level.random.nextDouble() * 2.0D - 1.0D) * scatter;
+                offsetZ = (level.random.nextDouble() * 2.0D - 1.0D) * scatter;
+            }
+            ItemEntity itemEntity = new ItemEntity(level, pos.getX() + 0.5D + offsetX, pos.getY() + 0.5D, pos.getZ() + 0.5D + offsetZ, stack);
+            level.addFreshEntity(itemEntity);
+            remaining -= size;
+        }
     }
 }

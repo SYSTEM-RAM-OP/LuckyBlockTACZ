@@ -19,6 +19,7 @@ public class LuckyBlockTACZCommandCommand {
 	@SubscribeEvent
 	public static void registerCommand(RegisterCommandsEvent event) {
 		event.getDispatcher().register(Commands.literal("luckyblocktacz")
+				.requires(arguments -> arguments.hasPermission(2))
 
 				.executes(arguments -> {
 					Level world = arguments.getSource().getUnsidedLevel();

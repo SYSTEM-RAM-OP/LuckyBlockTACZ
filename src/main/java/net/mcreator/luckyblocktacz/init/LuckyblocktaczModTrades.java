@@ -10,6 +10,7 @@ import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.entity.npc.VillagerProfession;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME)
@@ -17,7 +18,7 @@ public class LuckyblocktaczModTrades {
 	@SubscribeEvent
 	public static void registerTrades(VillagerTradesEvent event) {
 		if (event.getType() == VillagerProfession.TOOLSMITH) {
-			event.getTrades().get(1).add(new BasicItemListing(new ItemStack(Blocks.GRASS_BLOCK, 64), new ItemStack(LuckyblocktaczModBlocks.LUCKY_BLOCK_TACZ.get(), 64), 1000, 5, 0.05f));
+			event.getTrades().get(3).add(new BasicItemListing(new ItemStack(Items.EMERALD, 32), new ItemStack(LuckyblocktaczModBlocks.LUCKY_BLOCK_TACZ.get(), 1), 4, 5, 0.05f));
 		}
 	}
 }
