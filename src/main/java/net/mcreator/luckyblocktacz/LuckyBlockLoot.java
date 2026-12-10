@@ -747,24 +747,34 @@ public class LuckyBlockLoot {
     }
 
     private static void spawnItem(Level level, BlockPos pos, String itemId, String nbtString, int count, double scatter) {
-        ItemStack stack = new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(net.minecraft.resources.ResourceLocation.tryParse(itemId)));
-        stack.setCount(count);
+        ItemStack template = new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(net.minecraft.resources.ResourceLocation.tryParse(itemId)));
         if (nbtString != null && !nbtString.isEmpty()) {
             try {
                 CompoundTag tag = net.minecraft.nbt.TagParser.parseTag(nbtString);
                 applyDefaultFireMode(tag);
-                stack.setTag(tag);
+                template.setTag(tag);
             } catch (Exception e) {
                 e.printStackTrace();
             }
         }
-        double offsetX = 0.0D;
-        double offsetZ = 0.0D;
-        if (scatter > 0.0D) {
-            offsetX = (level.random.nextDouble() * 2.0D - 1.0D) * scatter;
-            offsetZ = (level.random.nextDouble() * 2.0D - 1.0D) * scatter;
+        int max = template.getMaxStackSize();
+        if (max <= 0) {
+            max = 1;
         }
-        ItemEntity itemEntity = new ItemEntity(level, pos.getX() + 0.5D + offsetX, pos.getY() + 0.5D, pos.getZ() + 0.5D + offsetZ, stack);
-        level.addFreshEntity(itemEntity);
+        int remaining = count;
+        while (remaining > 0) {
+            int size = Math.min(remaining, max);
+            ItemStack stack = template.copy();
+            stack.setCount(size);
+            double offsetX = 0.0D;
+            double offsetZ = 0.0D;
+            if (scatter > 0.0D) {
+                offsetX = (level.random.nextDouble() * 2.0D - 1.0D) * scatter;
+                offsetZ = (level.random.nextDouble() * 2.0D - 1.0D) * scatter;
+            }
+            ItemEntity itemEntity = new ItemEntity(level, pos.getX() + 0.5D + offsetX, pos.getY() + 0.5D, pos.getZ() + 0.5D + offsetZ, stack);
+            level.addFreshEntity(itemEntity);
+            remaining -= size;
+        }
     }
 }

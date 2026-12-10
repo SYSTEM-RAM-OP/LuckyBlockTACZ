@@ -1,4 +1,4 @@
-# LuckyBlock TACZ 1.0.6
+# LuckyBlock TACZ 1.0.6-Fix
 
 **Minecraft 1.20.1 · Forge**
 
@@ -8,17 +8,18 @@
 
 ### Overview
 
-LuckyBlock TACZ is a lightweight lucky-block add-on for TaCZ. It does **not** require the original Lucky Block mod. Break the block to roll a random TaCZ firearm together with perfectly matched ammo, ready to fire — no mismatches.
+This is a bug-fix release for 1.0.6. No new features — just four real bugs closed. Everything from 1.0.6 and earlier carries over unchanged.
 
 ### Fixed
 
-- **Guns no longer spawn stuck in semi-auto.** Every dropped gun used to arrive in semi-auto mode regardless of its real fire mode, and only worked normally after you cycled the fire selector by hand. TaCZ keeps the fire mode in the `GunFireMode` tag and falls back to `UNKNOWN` — which it treats as semi-auto — when the tag is absent. Drops now write the gun's own default fire mode (the first entry of its `fire_mode` list from the gun pack data), so an AK47 arrives in full auto and a bolt-action rifle arrives in semi-auto. The result is cached per gun ID.
-- **The floating item in the block no longer disappears.** The renderer relied on the default block-entity visibility of 64 blocks, so the spinning item could be culled while you were still looking straight at the block; toggling the render option off and on forced it back. The renderer now uses an explicit 256-block view distance with its own distance check.
+- **`/luckyblocktacz` was usable by anyone.** The giveaway command had no permission check, so any non-op player could run it and spawn 32 lucky blocks at will — an infinite loot exploit. It now requires op level 2, matching the `/lbtacz give` command. (Note: `/lbtacz info` stays open to everyone.)
+- **Ammo no longer exceeds its real stacking limit.** Every gun drop wrote a hard-coded 60 rounds, but many calibers cap lower (e.g. .338 and .50 BMG hold 30, 12-gauge holds 36, .308/.357/.50 AE hold 48). Drops spawned a single oversized stack. They are now split into properly-sized stacks so you always get the full amount and every stack merges on pickup.
+- **The villager trade was absurdly overpowered.** A librarian-level trade offered 64 lucky blocks for 64 grass blocks, usable 1000 times — every block always drops guns, so this printed infinite loot. It is now a balanced tier-4 trade: 32 emeralds for 1 lucky block, 4 uses.
+- **Removed dead code and a 630 KB redundant dependency (Forge).** The main mod class carried leftover MCreator networking and server-tick boilerplate that nothing referenced, and the build unconditionally bundled the MixinExtras jar even though no mixins exist. The jar shrinks from ~719 KB to ~87 KB with identical behavior.
 
-### Added
+### Carried over from 1.0.6
 
-- **`/lbtacz` command tree.** `info`, `reload` (op 2), `stats` (op 2), `give <targets> [sets]` (op 2) and `list [rarity]` (op 2). `/lbtacz reload` refreshes the cached loot table without a restart.
-- **Command extension API for other mods.** `LuckyBlockApi.registerCommandExtension(String ownerModId, CommandExtension extension)` lets any mod attach its own subcommands under `/lbtacz`, and `LuckyBlockApi` also exposes loot-set counts, the rarity distribution, a reload hook and a random-drop giver. Registering twice under the same owner throws, so collisions are caught at startup instead of silently overwriting.
+Default fire-mode fix, 256-block renderer view distance, `/lbtacz` command tree, command extension API.
 
 ### Carried over from 1.0.5
 
@@ -45,17 +46,18 @@ Drop the jar into your `mods` folder alongside TaCZ. On an existing world no res
 
 ### 简介
 
-LuckyBlock TACZ 是一个轻量的 TaCZ 幸运方块附属模组，**不需要**原版幸运方块模组。挖掉方块即可随机掉落一把 TaCZ 枪械，连同完全匹配的弹药一起掉落，拿到就能开火，不会出现枪弹不匹配。
+这是 1.0.6 的修复版本。不添加任何新功能，只修复四个真实存在的问题。1.0.6 及更早的全部内容原样保留。
 
 ### 修复
 
-- **枪械不再默认卡在单发。** 以前掉落的枪无论真实开火模式是什么，都表现为单发，必须手动切一次开火模式才恢复正常。TaCZ 把开火模式存在 `GunFireMode` 标签里，标签缺失时会退回 `UNKNOWN`，而它把 `UNKNOWN` 当成半自动处理。现在掉落时直接写入枪械自身的默认开火模式（取自枪包数据里 `fire_mode` 列表的第一项），所以 AK47 掉落即全自动、栓动步枪掉落即单发。结果按枪械 ID 缓存。
-- **方块中间的悬浮物品不再消失。** 渲染器此前依赖方块实体默认的 64 格可见距离，导致你明明正对着方块，悬浮枪也可能被裁掉不画；把渲染选项关掉再打开就会强制恢复。现在渲染器改用显式的 256 格可见距离，并自带距离判定。
+- **`/luckyblocktacz` 任何人都能执行。** 这个发放命令没有权限校验，任何非 OP 玩家都能运行，随意刷 32 个幸运方块，等于无限刷枪。现在它要求 OP 权限等级 2，与 `/lbtacz give` 一致。（注：`/lbtacz info` 保持所有人可用。）
+- **弹药不再超过真实堆叠上限。** 之前每种枪的掉落都写死 60 发，但许多口径上限更低（例如 .338 和 .50 BMG 只有 30 发、12 号口径 36 发、.308/.357/.50 AE 48 发），会生成一个超大的堆叠。现在会按真实上限拆成多个正常堆叠，总数不丢，每堆捡起来都能合并。
+- **村民交易过于离谱。** 原本一个四级交易用 64 个草方块换 64 个幸运方块、可用 1000 次——而每个幸运方块必掉枪，等于无限刷装备。现已改成合理的四级交易：32 个绿宝石换 1 个幸运方块，可用 4 次。
+- **清理死代码与一个 630 KB 的冗余依赖（Forge）。** 主模组类里残留了无人引用的 MCreator 网络与服务器 tick 样板代码；构建脚本还无条件打入 MixinExtras 包，尽管模组根本没有 mixin。jar 从约 719 KB 缩小到约 87 KB，行为完全不变。
 
-### 新增
+### 沿用 1.0.6
 
-- **`/lbtacz` 命令树。** 含 `info`、`reload`（权限 2）、`stats`（权限 2）、`give <目标> [组数]`（权限 2）、`list [稀有度]`（权限 2）。`/lbtacz reload` 可在不重启的情况下刷新掉落缓存。
-- **给其他模组的命令注册 API。** `LuckyBlockApi.registerCommandExtension(String ownerModId, CommandExtension extension)` 允许任何模组在 `/lbtacz` 下挂载自己的子命令；`LuckyBlockApi` 另外开放了掉落组数量、稀有度分布、重载钩子和随机掉落发放。同一 owner 重复注册会直接抛异常，冲突在启动时就会暴露，而不是被静默覆盖。
+默认开火模式修复、256 格渲染可见距离、`/lbtacz` 命令树、命令扩展 API。
 
 ### 沿用 1.0.5
 
