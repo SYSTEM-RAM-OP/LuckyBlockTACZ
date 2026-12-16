@@ -1,73 +1,49 @@
-# LuckyBlock TACZ 1.0.6-Fix2
+# LuckyBlockTACZ 1.0.7 — Forge 1.20.1
 
-**Minecraft 1.20.1 · Forge**
+## Overview
+This release adds two quality-of-life changes requested by the community on CurseForge: drops are no longer guaranteed, and the Lucky Block now also rewards vanilla Minecraft items alongside TaCZ gear. Everything is configurable from `luckyblocktacz-common.toml`.
 
----
+## Added
+- **Probabilistic drops** — breaking a Lucky Block now rolls how many item sets it drops. Default is 50% empty / 50% one set (was: always drop, up to 4 sets at once).
+  - New config `[general] drop_chances = [50, 50, 0, 0]` (index = number of sets, value = weight).
+- **Vanilla Minecraft items** — 104 new drop entries (food, ores/ingots/gems, tools, armor, enchanted books…) across all five rarities (Common → Legendary), sharing the same tiered weighting as TaCZ drops.
+  - New config `[general] vanilla_items_enabled = true` and `vanilla_weight = 35` (chance, in %, that a roll draws from the vanilla pool of the rolled rarity).
+- Loot id validation now also checks every vanilla drop entry against the authoritative 1.20.1 item registry.
 
-## English
+## Fixed
+- (Carried over) Guns spawn in their default fire mode instead of always semi-auto.
+- (Carried over) The floating render box occasionally disappearing — view distance raised to 256.
+- (Carried over) Ammo stacks now respect their real max stack size (NeoForge).
 
-### Overview
+## Requirements
+- Forge 1.20.1 (47.x)
+- TaCZ (Timeless & Classics Guns: Zero) 1.2.0+
 
-This is a follow-up fix release. No gameplay changes — it ships a **new mod logo** (the modern-guns theme) and otherwise carries every fix from 1.0.6-Fix unchanged.
-
-### Changed
-
-- **New mod logo.** The Lucky Block original logo is replaced with the modern-guns themed logo. This updates the logo shown on Modrinth, CurseForge, in the mods list, and in the mod file metadata.
-
-### Carried over from 1.0.6-Fix
-
-`/luckyblocktacz` permission lock-down, ammo capped to real stack size, balanced villager trade, dead-code and redundant-dependency cleanup.
-
-### Carried over from 1.0.6
-
-Default fire-mode fix, 256-block renderer view distance, `/lbtacz` command tree, command extension API.
-
-### Carried over from 1.0.5
-
-Config file with hot reload, five rarity tiers with two-layer weighting, multi-block jackpot, five advancements, block-entity renderer.
-
-### Requirements
-
-- Minecraft 1.20.1
-- Forge 47.1.3 or newer
-- **TaCZ 1.2.0 or newer** (required)
-- Green Grape Tactical Gear and Delta WT are optional — drops fall back gracefully when they are missing
-
-### Installing
-
-Drop the jar into your `mods` folder alongside TaCZ. On an existing world no reset is needed.
+## Updating
+Replace the old jar. If you already have `luckyblocktacz-common.toml`, the new keys are added automatically on first load.
 
 ---
 
-## 中文
+# LuckyBlockTACZ 1.0.7 — Forge 1.20.1
 
-### 简介
+## 概述
+本版本根据 CurseForge 社区反馈新增两项体验优化：掉落不再必出，且幸运方块现在还会掉原版 Minecraft 物品。所有内容都可在 `luckyblocktacz-common.toml` 中配置。
 
-这是修复版本的跟进版。没有任何玩法改动——只更换了**新模组 logo**（现代枪械主题），其余内容与 1.0.6-Fix 完全一致。
+## 新增
+- **掉落概率化** — 破坏幸运方块现在会先掷"掉落几组物品"。默认 50% 空 / 50% 掉 1 组（原来为必掉、一次最多 4 组）。
+  - 新配置项 `[general] drop_chances = [50, 50, 0, 0]`（数组下标=组数，值为权重）。
+- **原版 Minecraft 物品** — 新增 104 条掉落（食物、矿石/锭/宝石、工具、装备、附魔书…），覆盖五档稀有度（普通→传说），与 TaCZ 掉落共用同一套分层加权。
+  - 新配置项 `[general] vanilla_items_enabled = true` 与 `vanilla_weight = 35`（每次掷中该档稀有度时，从原版物品池抽取的概率百分比）。
+- 掉落 ID 校验新增对全部原版物品条目的权威注册表核验。
 
-### 变更
+## 修复
+- （沿用）枪械以默认开火模式生成，不再恒为半自动。
+- （沿用）悬浮渲染方块偶尔消失 —— 可视距离提升至 256。
+- （沿用）弹药堆叠按真实堆叠上限（NeoForge）。
 
-- **新模组 logo。** 把 Lucky Block 原版 logo 替换为现代枪械主题的新 logo，会同步显示在 Modrinth、CurseForge、模组列表以及模组文件元数据中。
+## 依赖
+- Forge 1.20.1（47.x）
+- TaCZ（永恒枪械工坊：零）1.2.0+
 
-### 沿用 1.0.6-Fix
-
-`/luckyblocktacz` 权限锁定、弹药按真实堆叠上限、村民交易平衡、死代码与冗余依赖清理。
-
-### 沿用 1.0.6
-
-默认开火模式修复、256 格渲染可见距离、`/lbtacz` 命令树、命令扩展 API。
-
-### 沿用 1.0.5
-
-带热重载的配置文件、五档稀有度两层加权、多方块大奖、五个进度、方块实体渲染。
-
-### 前置要求
-
-- Minecraft 1.20.1
-- Forge 47.1.3 或更高
-- **TaCZ 1.2.0 或更高**（必需）
-- 绿葡萄战术装备与三角洲为可选，缺失时对应掉落会自动跳过
-
-### 安装
-
-把 jar 与 TaCZ 一起放进 `mods` 文件夹即可。已有存档无需重置。
+## 更新
+替换旧 jar。如已有 `luckyblocktacz-common.toml`，新配置项会在首次加载时自动补上。

@@ -12,7 +12,7 @@ repositories {
     maven { url = "https://maven.minecraftforge.net/" }
 }
 
-version = '1.0.6-Fix2'
+version = '1.0.7'
 base.archivesName = "LuckyBlockTACZ"
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -96,6 +96,7 @@ tasks.register('validateLootIds') {
         def attachments = reference.attachments as List
         def lrtactical = reference.lrtactical
         def deltaMelee = reference.delta_wt_melee as List
+        def vanillaItems = (reference.vanilla_items as List) ?: []
         def problems = []
 
         def each = { String regex, Closure action ->
@@ -156,10 +157,20 @@ tasks.register('validateLootIds') {
             }
         }
 
+        each(/LOOT_TABLE\.add\(vanilla\("([^"]+)",\s*\d+,\s*"([^"]+)"\)\)/) { m ->
+            if (!vanillaItems.contains(m.group(1))) {
+                problems << "vanilla item '${m.group(1)}' is not in reference-ids.json"
+            }
+            def rarity = m.group(2)
+            if (!['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'].contains(rarity)) {
+                problems << "vanilla item '${m.group(1)}' has invalid rarity '${rarity}'"
+            }
+        }
+
         if (!problems.isEmpty()) {
             throw new GradleException("validateLootIds failed:\n  - " + problems.join("\n  - "))
         }
-        logger.lifecycle("validateLootIds: OK (guns=${guns.size()}, attachments=${attachments.size()}, consumables=${(lrtactical.consumable as List).size()})")
+        logger.lifecycle("validateLootIds: OK (guns=${guns.size()}, attachments=${attachments.size()}, consumables=${(lrtactical.consumable as List).size()}, vanilla=${vanillaItems.size()})")
     }
 }
 
