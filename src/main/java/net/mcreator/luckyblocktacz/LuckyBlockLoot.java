@@ -29,7 +29,8 @@ public class LuckyBlockLoot {
         CONSUMABLE,
         MELEE,
         THROWABLE,
-        SHIELD
+        SHIELD,
+        VANILLA
     }
 
     private static class LootEntry {
@@ -53,6 +54,7 @@ public class LuckyBlockLoot {
         String key;
         Kind kind;
         Rarity rarity;
+        Rarity forcedRarity;
 
         LootSet(List<LootEntry> entries, String requiredMod) {
             this(entries, requiredMod, null);
@@ -82,12 +84,16 @@ public class LuckyBlockLoot {
         final Map<Rarity, List<LootSet>> byRarity;
         final int[] tierChances;
         final int[][] tierWeights;
+        final int[] dropChances;
+        final int vanillaWeight;
 
-        Snapshot(List<LootSet> all, Map<Rarity, List<LootSet>> byRarity, int[] tierChances, int[][] tierWeights) {
+        Snapshot(List<LootSet> all, Map<Rarity, List<LootSet>> byRarity, int[] tierChances, int[][] tierWeights, int[] dropChances, int vanillaWeight) {
             this.all = all;
             this.byRarity = byRarity;
             this.tierChances = tierChances;
             this.tierWeights = tierWeights;
+            this.dropChances = dropChances;
+            this.vanillaWeight = vanillaWeight;
         }
 
         List<LootSet> bucket(Rarity rarity) {
@@ -95,6 +101,8 @@ public class LuckyBlockLoot {
             return list != null ? list : List.of();
         }
     }
+
+    private static final int[] DEFAULT_DROP_CHANCES = {50, 50, 0, 0};
 
     private static final int[] DEFAULT_TIER_CHANCES = {45, 30, 18, 7};
 
@@ -158,6 +166,14 @@ public class LuckyBlockLoot {
         return new LootSet(List.of(
             new LootEntry("lrtactical:consumable", "{\"ConsumableId\":\"lrtactical:" + id + "\"}", count, "lrtactical")
         ), "lrtactical").tag("consumable:" + id, Kind.CONSUMABLE);
+    }
+
+    private static LootSet vanilla(String itemId, int count, String overrideRarity) {
+        LootSet set = new LootSet(List.of(
+            new LootEntry("minecraft:" + itemId, null, count, null)
+        ), null).tag("vanilla:" + itemId, Kind.VANILLA);
+        set.forcedRarity = overrideRarity != null ? Rarity.valueOf(overrideRarity) : null;
+        return set;
     }
 
     static {
@@ -432,6 +448,114 @@ public class LuckyBlockLoot {
         LOOT_TABLE.add(lrMelee("baseball_bat"));
         LOOT_TABLE.add(lrMelee("karambit"));
         LOOT_TABLE.add(flashShield());
+
+        LOOT_TABLE.add(vanilla("apple", 6, "COMMON"));
+        LOOT_TABLE.add(vanilla("bread", 6, "COMMON"));
+        LOOT_TABLE.add(vanilla("carrot", 8, "COMMON"));
+        LOOT_TABLE.add(vanilla("potato", 8, "COMMON"));
+        LOOT_TABLE.add(vanilla("beetroot", 8, "COMMON"));
+        LOOT_TABLE.add(vanilla("wheat", 12, "COMMON"));
+        LOOT_TABLE.add(vanilla("sugar", 12, "COMMON"));
+        LOOT_TABLE.add(vanilla("cookie", 8, "COMMON"));
+        LOOT_TABLE.add(vanilla("sweet_berries", 10, "COMMON"));
+        LOOT_TABLE.add(vanilla("pumpkin_pie", 4, "COMMON"));
+        LOOT_TABLE.add(vanilla("oak_log", 16, "COMMON"));
+        LOOT_TABLE.add(vanilla("crafting_table", 4, "COMMON"));
+        LOOT_TABLE.add(vanilla("torch", 24, "COMMON"));
+        LOOT_TABLE.add(vanilla("white_wool", 16, "COMMON"));
+        LOOT_TABLE.add(vanilla("string", 12, "COMMON"));
+        LOOT_TABLE.add(vanilla("feather", 12, "COMMON"));
+        LOOT_TABLE.add(vanilla("leather", 8, "COMMON"));
+        LOOT_TABLE.add(vanilla("bone", 8, "COMMON"));
+        LOOT_TABLE.add(vanilla("coal", 16, "COMMON"));
+        LOOT_TABLE.add(vanilla("raw_iron", 8, "COMMON"));
+        LOOT_TABLE.add(vanilla("raw_copper", 12, "COMMON"));
+        LOOT_TABLE.add(vanilla("gunpowder", 8, "COMMON"));
+        LOOT_TABLE.add(vanilla("slime_ball", 6, "COMMON"));
+        LOOT_TABLE.add(vanilla("arrow", 24, "COMMON"));
+        LOOT_TABLE.add(vanilla("hay_block", 8, "COMMON"));
+        LOOT_TABLE.add(vanilla("glowstone", 6, "COMMON"));
+        LOOT_TABLE.add(vanilla("obsidian", 8, "COMMON"));
+
+        LOOT_TABLE.add(vanilla("iron_ingot", 8, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("gold_ingot", 6, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("copper_ingot", 12, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("redstone", 16, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("lapis_lazuli", 12, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("quartz", 12, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("amethyst_shard", 8, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("cooked_beef", 6, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("cooked_porkchop", 6, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("cooked_mutton", 6, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("cooked_chicken", 6, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("cooked_salmon", 6, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("cooked_cod", 6, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("golden_carrot", 4, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("honey_bottle", 4, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("cake", 3, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("iron_block", 4, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("raw_gold", 4, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("blaze_rod", 4, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("ghast_tear", 3, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("ender_pearl", 4, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("name_tag", 3, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("saddle", 2, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("lead", 4, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("compass", 3, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("clock", 3, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("fishing_rod", 2, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("flint_and_steel", 2, "UNCOMMON"));
+        LOOT_TABLE.add(vanilla("shears", 3, "UNCOMMON"));
+
+        LOOT_TABLE.add(vanilla("iron_sword", 1, "RARE"));
+        LOOT_TABLE.add(vanilla("iron_pickaxe", 1, "RARE"));
+        LOOT_TABLE.add(vanilla("iron_helmet", 1, "RARE"));
+        LOOT_TABLE.add(vanilla("iron_chestplate", 1, "RARE"));
+        LOOT_TABLE.add(vanilla("iron_leggings", 1, "RARE"));
+        LOOT_TABLE.add(vanilla("bow", 1, "RARE"));
+        LOOT_TABLE.add(vanilla("crossbow", 1, "RARE"));
+        LOOT_TABLE.add(vanilla("shield", 1, "RARE"));
+        LOOT_TABLE.add(vanilla("golden_helmet", 1, "RARE"));
+        LOOT_TABLE.add(vanilla("golden_sword", 1, "RARE"));
+        LOOT_TABLE.add(vanilla("gold_block", 3, "RARE"));
+        LOOT_TABLE.add(vanilla("golden_apple", 2, "RARE"));
+        LOOT_TABLE.add(vanilla("experience_bottle", 8, "RARE"));
+        LOOT_TABLE.add(vanilla("ender_eye", 3, "RARE"));
+        LOOT_TABLE.add(vanilla("spyglass", 1, "RARE"));
+        LOOT_TABLE.add(vanilla("brush", 1, "RARE"));
+        LOOT_TABLE.add(vanilla("goat_horn", 1, "RARE"));
+        LOOT_TABLE.add(vanilla("music_disc_cat", 1, "RARE"));
+        LOOT_TABLE.add(vanilla("firework_rocket", 16, "RARE"));
+        LOOT_TABLE.add(vanilla("tnt", 8, "RARE"));
+        LOOT_TABLE.add(vanilla("anvil", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("enchanting_table", 1, "EPIC"));
+
+        LOOT_TABLE.add(vanilla("diamond", 4, "EPIC"));
+        LOOT_TABLE.add(vanilla("emerald", 6, "EPIC"));
+        LOOT_TABLE.add(vanilla("diamond_block", 2, "EPIC"));
+        LOOT_TABLE.add(vanilla("emerald_block", 2, "EPIC"));
+        LOOT_TABLE.add(vanilla("diamond_sword", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("diamond_pickaxe", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("diamond_axe", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("diamond_shovel", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("diamond_chestplate", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("diamond_leggings", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("enchanted_book", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("enchanted_golden_apple", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("trident", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("elytra", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("totem_of_undying", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("shulker_box", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("netherite_ingot", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("netherite_block", 1, "EPIC"));
+        LOOT_TABLE.add(vanilla("netherite_sword", 1, "LEGENDARY"));
+        LOOT_TABLE.add(vanilla("netherite_pickaxe", 1, "LEGENDARY"));
+        LOOT_TABLE.add(vanilla("netherite_boots", 1, "LEGENDARY"));
+        LOOT_TABLE.add(vanilla("nether_star", 1, "LEGENDARY"));
+        LOOT_TABLE.add(vanilla("dragon_egg", 1, "LEGENDARY"));
+        LOOT_TABLE.add(vanilla("echo_shard", 1, "LEGENDARY"));
+        LOOT_TABLE.add(vanilla("disc_fragment_5", 1, "LEGENDARY"));
+        LOOT_TABLE.add(vanilla("recovery_compass", 1, "LEGENDARY"));
     }
 
     public static synchronized void rebuildCache() {
@@ -523,9 +647,11 @@ public class LuckyBlockLoot {
         for (Rarity rarity : Rarity.ORDERED) {
             buckets.put(rarity, new ArrayList<>());
         }
+        boolean vanillaEnabled = LuckyBlockConfig.boolOf(LuckyBlockConfig.VANILLA_ITEMS_ENABLED);
         List<LootSet> available = new ArrayList<>();
         for (LootSet set : LOOT_TABLE) {
             if (!set.isAvailable()) continue;
+            if (!vanillaEnabled && set.kind == Kind.VANILLA) continue;
             Rarity rarity = classify(set);
             set.rarity = rarity;
             available.add(set);
@@ -535,12 +661,14 @@ public class LuckyBlockLoot {
         for (Rarity rarity : Rarity.ORDERED) {
             frozen.put(rarity, List.copyOf(buckets.get(rarity)));
         }
-        return new Snapshot(List.copyOf(available), frozen, readTierChances(), readTierWeights());
+        int vanillaWeight = vanillaEnabled ? LuckyBlockConfig.intOf(LuckyBlockConfig.VANILLA_WEIGHT) : 0;
+        return new Snapshot(List.copyOf(available), frozen, readTierChances(), readTierWeights(), readDropChances(), vanillaWeight);
     }
 
     private static Rarity classify(LootSet set) {
         Rarity override = overrideFor(set);
         if (override != null) return override;
+        if (set.forcedRarity != null) return set.forcedRarity;
         Kind kind = set.kind;
         if (kind == null) return Rarity.COMMON;
         switch (kind) {
@@ -556,6 +684,8 @@ public class LuckyBlockLoot {
                 return fallback(LuckyBlockConfig.enumOf(LuckyBlockConfig.MELEE_RARITY));
             case THROWABLE:
                 return fallback(LuckyBlockConfig.enumOf(LuckyBlockConfig.THROWABLE_RARITY));
+            case VANILLA:
+                return Rarity.COMMON;
             case SHIELD:
             default:
                 return fallback(LuckyBlockConfig.enumOf(LuckyBlockConfig.SHIELD_RARITY));
@@ -595,6 +725,33 @@ public class LuckyBlockLoot {
         int colon = setKey.indexOf(':');
         String id = colon >= 0 ? setKey.substring(colon + 1) : setKey;
         return bare.equals(id);
+    }
+
+    private static int[] readDropChances() {
+        int[] result = DEFAULT_DROP_CHANCES.clone();
+        List<Integer> raw = LuckyBlockConfig.listOf(LuckyBlockConfig.DROP_CHANCES);
+        if (raw.size() != result.length) return DEFAULT_DROP_CHANCES.clone();
+        int sum = 0;
+        for (int i = 0; i < result.length; i++) {
+            Integer value = raw.get(i);
+            if (value == null || value < 0) return DEFAULT_DROP_CHANCES.clone();
+            result[i] = value;
+            sum += value;
+        }
+        return sum > 0 ? result : DEFAULT_DROP_CHANCES.clone();
+    }
+
+    private static int rollDropCount(Snapshot snapshot, RandomSource random) {
+        int[] chances = snapshot.dropChances;
+        int total = 0;
+        for (int chance : chances) total += chance;
+        if (total <= 0) return 1;
+        int roll = random.nextInt(total);
+        for (int i = 0; i < chances.length; i++) {
+            if (roll < chances[i]) return i;
+            roll -= chances[i];
+        }
+        return 0;
     }
 
     private static int[] readTierChances() {
@@ -644,6 +801,15 @@ public class LuckyBlockLoot {
         return 0;
     }
 
+    private static List<LootSet> vanillaPool(Snapshot snapshot, Rarity rarity) {
+        List<LootSet> bucket = snapshot.bucket(rarity);
+        List<LootSet> result = new ArrayList<>();
+        for (LootSet set : bucket) {
+            if (set.kind == Kind.VANILLA) result.add(set);
+        }
+        return result;
+    }
+
     private static LootSet pick(Snapshot snapshot, RandomSource random, int forcedTier) {
         if (snapshot.all.isEmpty()) return null;
         int tier = forcedTier >= 0 && forcedTier < snapshot.tierWeights.length ? forcedTier : pickTier(snapshot, random);
@@ -653,6 +819,15 @@ public class LuckyBlockLoot {
             if (weights[i] > 0 && !snapshot.bucket(Rarity.ORDERED[i]).isEmpty()) availableWeight += weights[i];
         }
         if (availableWeight > 0) {
+            int vanillaRoll = snapshot.vanillaWeight;
+            boolean wantVanilla = false;
+            if (vanillaRoll > 0) {
+                wantVanilla = random.nextInt(100) < vanillaRoll;
+            }
+            List<LootSet> pool = wantVanilla ? vanillaPool(snapshot, Rarity.ORDERED[tier]) : null;
+            if (pool != null && !pool.isEmpty()) {
+                return pool.get(random.nextInt(pool.size()));
+            }
             int roll = random.nextInt(availableWeight);
             for (int i = 0; i < weights.length; i++) {
                 List<LootSet> bucket = snapshot.bucket(Rarity.ORDERED[i]);
@@ -674,7 +849,12 @@ public class LuckyBlockLoot {
 
     public static void dropRandomGunAndAmmo(Level level, BlockPos pos, @Nullable ServerPlayer player) {
         if (!LuckyBlockConfig.boolOf(LuckyBlockConfig.DROP_ENABLED)) return;
-        dropSets(level, pos, player, Math.max(1, LuckyBlockConfig.intOf(LuckyBlockConfig.DROP_SETS_PER_BREAK)));
+        if (level.isClientSide()) return;
+        Snapshot snapshot = snapshot();
+        if (snapshot.all.isEmpty()) return;
+        int sets = rollDropCount(snapshot, level.random);
+        if (sets <= 0) return;
+        dropSets(level, pos, player, Math.min(sets, Math.max(1, LuckyBlockConfig.intOf(LuckyBlockConfig.DROP_SETS_PER_BREAK))));
     }
 
     public static void dropJackpot(Level level, BlockPos pos) {
@@ -762,9 +942,9 @@ public class LuckyBlockLoot {
                     .invoke(null, net.minecraft.resources.ResourceLocation.tryParse(ammoId));
             if (found instanceof java.util.Optional<?> optional && optional.isPresent()) {
                 Object index = optional.get();
-                Object value = index.getClass().getMethod("getStackSize").invoke(index);
-                if (value instanceof Integer stackSize && stackSize > 0) {
-                    size = Math.min(stackSize, net.minecraft.world.item.Item.ABSOLUTE_MAX_STACK_SIZE);
+                Object stackSize = index.getClass().getMethod("getStackSize").invoke(index);
+                if (stackSize instanceof Integer i) {
+                    size = i;
                 }
             }
         } catch (Throwable ignored) {

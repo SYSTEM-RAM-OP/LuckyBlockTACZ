@@ -11,6 +11,9 @@ public final class LuckyBlockConfig {
 	public static final ModConfigSpec.BooleanValue DROP_ENABLED;
 	public static final ModConfigSpec.IntValue DROP_SETS_PER_BREAK;
 	public static final ModConfigSpec.DoubleValue SCATTER_RADIUS;
+	public static final ModConfigSpec.ConfigValue<List<? extends Integer>> DROP_CHANCES;
+	public static final ModConfigSpec.BooleanValue VANILLA_ITEMS_ENABLED;
+	public static final ModConfigSpec.IntValue VANILLA_WEIGHT;
 	public static final ModConfigSpec.ConfigValue<List<? extends Integer>> TIER_CHANCES;
 	public static final ModConfigSpec.ConfigValue<List<? extends Integer>> TIER1_WEIGHTS;
 	public static final ModConfigSpec.ConfigValue<List<? extends Integer>> TIER2_WEIGHTS;
@@ -44,7 +47,10 @@ public final class LuckyBlockConfig {
 		builder.push("general");
 		DROP_ENABLED = builder.define("drop_enabled", true);
 		DROP_SETS_PER_BREAK = builder.defineInRange("drop_sets_per_break", 1, 1, 4);
+		DROP_CHANCES = builder.defineList("drop_chances", List.of(50, 50, 0, 0), o -> o instanceof Integer);
 		SCATTER_RADIUS = builder.defineInRange("scatter_radius", 0.5D, 0.0D, 3.0D);
+		VANILLA_ITEMS_ENABLED = builder.define("vanilla_items_enabled", true);
+		VANILLA_WEIGHT = builder.defineInRange("vanilla_weight", 35, 0, 100);
 		builder.pop();
 
 		builder.push("tiers");
