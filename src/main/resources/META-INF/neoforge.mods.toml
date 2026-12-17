@@ -6,7 +6,7 @@ logoFile="logo.png"
 
 [[mods]]
 modId="luckyblocktacz"
-version="1.0.5"
+version="1.0.5-Fix"
 displayName="LuckyBlockTACZ"
 displayURL="https://blo-g.us.ci"
 credits="Special thanks to the TACZ development team for their amazing mod."

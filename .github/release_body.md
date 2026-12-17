@@ -1,49 +1,35 @@
-# LuckyBlockTACZ 1.0.5 — NeoForge 1.21.1
+# LuckyBlockTACZ 1.0.5-Fix — NeoForge 1.21.1
 
 ## Overview
-This release adds two quality-of-life changes requested by the community on CurseForge: drops are no longer guaranteed, and the Lucky Block now also rewards vanilla Minecraft items alongside TaCZ gear. Everything is configurable from `luckyblocktacz-common.toml`.
-
-## Added
-- **Probabilistic drops** — breaking a Lucky Block now rolls how many item sets it drops. Default is 50% empty / 50% one set (was: always drop, up to 4 sets at once).
-  - New config `[general] drop_chances = [50, 50, 0, 0]` (index = number of sets, value = weight).
-- **Vanilla Minecraft items** — 104 new drop entries (food, ores/ingots/gems, tools, armor, enchanted books…) across all five rarities (Common → Legendary), sharing the same tiered weighting as TaCZ drops.
-  - New config `[general] vanilla_items_enabled = true` and `vanilla_weight = 35` (chance, in %, that a roll draws from the vanilla pool of the rolled rarity).
-- Loot id validation now also checks every vanilla drop entry against the authoritative 1.21.1 item registry.
+Community feedback: the surface Lucky Block shrine structure was far too common and too easy to find. This fix spreads its spawns out to a vanilla-pyramid-level rarity.
 
 ## Fixed
-- (Carried over) Guns spawn in their default fire mode instead of always semi-auto.
-- (Carried over) The floating render box occasionally disappearing — view distance raised to 256.
-- (Carried over) Ammo stacks now respect their real max stack size (NeoForge).
+- **Structure spawn density** — the surface shrine (`luckyblocktacz:lucky_block_tacz_surface`) now uses `spacing: 32, separation: 8` instead of `spacing: 8, separation: 4`. That is roughly 16x fewer shrines per world (about one per 512x512 block area, in line with desert/jungle pyramids and villages) instead of one per 128x128 blocks.
+- Everything else is unchanged: loot tables, drop chances, vanilla item pool, config keys, advancements, and rendering.
+
+## Notes
+- Existing worlds: already-generated chunks keep their old shrines; newly generated chunks use the new spacing.
+- No config change needed.
 
 ## Requirements
 - NeoForge 1.21.1
 - TaCZ (Timeless & Classics Guns: Zero) 1.2.0+
 
-## Updating
-Replace the old jar. If you already have `luckyblocktacz-common.toml`, the new keys are added automatically on first load.
-
 ---
 
-# LuckyBlockTACZ 1.0.5 — NeoForge 1.21.1
+# LuckyBlockTACZ 1.0.5-Fix — NeoForge 1.21.1
 
 ## 概述
-本版本根据 CurseForge 社区反馈新增两项体验优化：掉落不再必出，且幸运方块现在还会掉原版 Minecraft 物品。所有内容都可在 `luckyblocktacz-common.toml` 中配置。
-
-## 新增
-- **掉落概率化** — 破坏幸运方块现在会先掷"掉落几组物品"。默认 50% 空 / 50% 掉 1 组（原来为必掉、一次最多 4 组）。
-  - 新配置项 `[general] drop_chances = [50, 50, 0, 0]`（数组下标=组数，值为权重）。
-- **原版 Minecraft 物品** — 新增 104 条掉落（食物、矿石/锭/宝石、工具、装备、附魔书…），覆盖五档稀有度（普通→传说），与 TaCZ 掉落共用同一套分层加权。
-  - 新配置项 `[general] vanilla_items_enabled = true` 与 `vanilla_weight = 35`（每次掷中该档稀有度时，从原版物品池抽取的概率百分比）。
-- 掉落 ID 校验新增对全部原版物品条目的权威注册表核验。
+社区反馈：地表的幸运方块神殿结构过于密集、太容易找到。本修复将其生成间距放宽到与原版金字塔相当的水平。
 
 ## 修复
-- （沿用）枪械以默认开火模式生成，不再恒为半自动。
-- （沿用）悬浮渲染方块偶尔消失 —— 可视距离提升至 256。
-- （沿用）弹药堆叠按真实堆叠上限（NeoForge）。
+- **结构生成密度** — 地表神殿（`luckyblocktacz:lucky_block_tacz_surface`）由 `spacing: 8, separation: 4` 改为 `spacing: 32, separation: 8`。世界中的神殿数量约减少 16 倍（约每 512×512 区块面积一座，与沙漠/丛林金字塔、村庄同级），不再是每 128×128 格就有一座。
+- 其余内容不变：掉落表、掉落概率、原版物品池、配置项、进度与渲染均无改动。
+
+## 说明
+- 已有存档：已生成的区块保留原有神殿；新生成的区块采用新间距。
+- 无需修改配置。
 
 ## 依赖
 - NeoForge 1.21.1
 - TaCZ（永恒枪械工坊：零）1.2.0+
-
-## 更新
-替换旧 jar。如已有 `luckyblocktacz-common.toml`，新配置项会在首次加载时自动补上。
