@@ -12,7 +12,7 @@ repositories {
     maven { url = "https://maven.minecraftforge.net/" }
 }
 
-version = '1.0.9'
+version = '1.0.10'
 base.archivesName = "LuckyBlockTACZ"
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -178,10 +178,14 @@ tasks.register('validateLootIds') {
             }
         }
 
-        each(/LOOT_TABLE\.add\(vpbGun\("([^"]+)"\)\)/) { m ->
+        each(/LOOT_TABLE\.add\(vpbGun\("([^"]+)",\s*"([^"]+)"\)\)/) { m ->
             vpbCounts.vpb_guns = vpbCounts.vpb_guns + 1
             if (!vpbGuns.contains(m.group(1))) {
                 problems << "vpb gun '${m.group(1)}' is not in vpb-reference-ids.json"
+            }
+            // VPB 枪必须与对应 VPB 弹药配对同时掉落（用户要求：要同时掉落对应 VPB 的枪械和子弹）
+            if (!vpbAmmo.contains(m.group(2))) {
+                problems << "vpb gun '${m.group(1)}' is paired with ammo '${m.group(2)}' which is not in vpb-reference-ids.json"
             }
         }
 
@@ -217,7 +221,7 @@ tasks.register('validateLootIds') {
             problems << "expected ${vpbGuns.size()} vpbGun entries but found ${vpbCounts.vpb_guns}"
         }
         if (vpbCounts.vpb_ammo != 0) {
-            problems << "VPB ammo is disabled and must not be added, but found ${vpbCounts.vpb_ammo} vpbAmmo entries"
+            problems << "VPB ammo must be paired with its gun via vpbGun(gun, ammo), not added as standalone vpbAmmo entries (found ${vpbCounts.vpb_ammo})"
         }
         if (vpbCounts.vpb_attachments != vpbAttachments.size()) {
             problems << "expected ${vpbAttachments.size()} vpbAttachment entries but found ${vpbCounts.vpb_attachments}"

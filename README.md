@@ -20,7 +20,7 @@
 
 ## VPB 兼容 (VPB Compatibility)
 
-安装了 **[VPB] Vic's Point Blank** 时，掉落池会自动并入 VPB 的内容：**61 把枪械、50 种配件、2 个方块（printer / workstation）与 4 种杂物**，无需安装 Lucky Block VPB。未安装 VPB 时这些条目自动跳过，掉落池保持原样。（VPB 弹药不加入掉落池。）
+安装了 **[VPB] Vic's Point Blank** 时，掉落池会自动并入 VPB 的内容：**61 把枪械、50 种配件、2 个方块（printer / workstation）与 4 种杂物**，无需安装 Lucky Block VPB。未安装 VPB 时这些条目自动跳过，掉落池保持原样。每把 VPB 枪械掉落时都会**同时附带其对应的 VPB 弹药**（枪 + 弹药配对，和 TACZ 枪械一致）。
 
 > **重要：LuckyBlockTACZ 与 Lucky Block VPB 二选一，不要同时安装。** 两者分别是 TACZ 与 VPB 的独立幸运方块。
 
@@ -72,7 +72,7 @@ Tired of slowly crafting guns in modpacks? Now, all you need is a pickaxe to exp
 
 ## VPB Compatibility
 
-When **[VPB] Vic's Point Blank** is installed, the loot pool is automatically extended with VPB content: **61 firearms, 50 attachments, 2 blocks (printer / workstation) and 4 misc items**. No LuckyBlockVPB needed. When VPB is not installed these entries are skipped and the loot pool stays unchanged. (VPB ammo is not added to the loot pool.)
+When **[VPB] Vic's Point Blank** is installed, the loot pool is automatically extended with VPB content: **61 firearms, 50 attachments, 2 blocks (printer / workstation) and 4 misc items**. No LuckyBlockVPB needed. When VPB is not installed these entries are skipped and the loot pool stays unchanged. Each VPB gun drops together with its **matching VPB ammo** (paired, just like TACZ guns).
 
 > **Important: install either LuckyBlockTACZ or Lucky Block VPB, not both.** They are separate Lucky Block mods for TACZ and VPB.
 
