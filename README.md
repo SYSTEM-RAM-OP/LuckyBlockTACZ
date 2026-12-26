@@ -48,6 +48,7 @@
 
 *   本模组为**非官方** TACZ 附属，代码逻辑基于 Forge 1.20.1 编写。
 *   如果你的整合包里还有其他第三方 TACZ 枪包，它们**不会**自动加入掉落池（掉落池基于当前扫描的 JSON 生成）。
+*   **VPB 掉率**：装了 VPB 时，`cross_mod_weight` 配置（`config/luckyblocktacz-common.toml` 的 `[general]`，默认 3，范围 0~16，0=禁用）控制 VPB 条目在各自稀有度桶内的抽取权重——默认 3 时 VPB 枪械组合掉率约从 3.9% 提升到 ≈7%。
 
 ---
 *作者：SYSTEM-RAM-OP | 欢迎在整合包中自由使用本模组！*
@@ -99,6 +100,7 @@ To run properly, you must have the following mods installed:
 
 * This mod is an **unofficial** TACZ add-on, with code logic based on Forge 1.20.1.
 * If your modpack also has other third-party TACZ gun packs, they **will not** be automatically added to the drop pool (the drop pool is generated based on currently scanned JSON).
+* **VPB drop rate**: with VPB installed, the `cross_mod_weight` config (`[general]` in `config/luckyblocktacz-common.toml`, default 3, range 0~16, 0=off) controls the pick weight of VPB entries inside each rarity bucket — at the default 3 the VPB gun combo drop rate rises from ≈3.9% to ≈7%.
 
 ---
 *Author: SYSTEM-RAM-OP | Feel free to use this mod in your modpack!*

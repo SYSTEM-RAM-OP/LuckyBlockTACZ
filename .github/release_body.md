@@ -1,11 +1,12 @@
-# LuckyBlockTACZ 1.0.10 — Forge 1.20.1
+# LuckyBlockTACZ 1.0.11 — Forge 1.20.1
 
 ## 概述
-**VPB 兼容修正：枪械与弹药成对掉落。** 每个 VPB 枪械掉落现在都会**同时附带其对应的 VPB 弹药**（与 TACZ 枪械一致），不需要单独抽弹药。
+**提高 VPB 交叉掉落概率。** 新增 `cross_mod_weight` 配置（默认 3，范围 0~16，0=禁用）。装上 VPB 时，VPB 枪械/配件/方块/杂物在各自稀有度桶内**按权重抽取**（不再与原版条目等概率竞争），VPB 枪械组合的掉率约从 3.9% 提升到 ≈7%。
+
+## 新增
+- **`cross_mod_weight` 配置**：控制交叉模组条目（本模组掉落的 VPB 条目）在同一稀有度内的抽取权重。默认 3，设为 0 则退化为等概率（与 1.0.10 行为一致）。
 
 ## 修复
-- **VPB 枪械与对应弹药配对掉落**：61 把 VPB 枪械各自附带其兼容弹药（共 20 种 VPB 弹药，数量沿用 1.0.8 的取值，如 9mm 60 发、12 号霰弹 48 发、火箭弹 2 发等）。
-- 移除了上一版"不加入 VPB 弹药"的限制；独立 VPB 弹药条目仍不单独进入掉落池，弹药只随枪械配对掉落。
 - 其他内容不变：TACZ 掉落池、掉落概率、原版物品池、配置、进度与渲染保持原样。
 
 ## 说明
@@ -19,19 +20,19 @@
 
 ---
 
-# LuckyBlockTACZ 1.0.10 — Forge 1.20.1
+# LuckyBlockTACZ 1.0.11 — Forge 1.20.1
 
 ## Overview
-**VPB compatibility fix: guns now drop paired with their ammo.** Every VPB gun drop now comes
-together with its **matching VPB ammo** (just like TACZ guns), so you no longer need to roll for ammo
-separately.
+**Higher drop chance for the VPB cross content.** Added a new `cross_mod_weight` config (default 3,
+range 0~16; 0 disables the boost). When VPB is installed, the VPB guns/attachments/blocks/misc are now
+picked **weighted within their rarity bucket** (instead of competing evenly with vanilla entries), so the
+VPB gun combo drop rate rises from ≈3.9% to ≈7% per block broken.
+
+## Added
+- **`cross_mod_weight` config**: controls the pick weight of cross-mod entries (the VPB entries this mod
+  drops) inside the same rarity bucket. Default 3; set to 0 to fall back to uniform (1.0.10 behaviour).
 
 ## Fixed
-- **VPB guns drop together with their matching ammo**: each of the 61 VPB guns now includes its
-  compatible VPB ammo (20 ammo types, using the 1.0.8 amounts — e.g. 60 rounds of 9mm, 48 of 12 gauge,
-  2 rockets, etc.).
-- Removed the previous "no VPB ammo" restriction; standalone VPB ammo entries still do not appear in
-  the loot pool — ammo only drops paired with its gun.
 - Nothing else changed: TACZ loot, drop chances, vanilla item pool, config, advancements and rendering
   stay the same.
 
