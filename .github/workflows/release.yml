@@ -99,10 +99,12 @@ jobs:
             SzzJttH8(required)
             AiwNM9O0(optional)
             3tYsgtNr(optional)
+            og4KPYmA(optional)
           curseforge-dependencies: |
             1028108(required)
             1382917(optional)
             1273094(optional)
+            961053(optional)
 
           modrinth-id: J1g7TRaI
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}

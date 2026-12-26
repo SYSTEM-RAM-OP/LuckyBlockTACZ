@@ -18,12 +18,21 @@
 
 ---
 
+## VPB 兼容 (VPB Compatibility)
+
+安装了 **[VPB] Vic's Point Blank** 时，掉落池会自动并入 VPB 的内容：**61 把枪械、20 种弹药、50 种配件、2 个方块（printer / workstation）与 4 种杂物**，无需安装 Lucky Block VPB。未安装 VPB 时这些条目自动跳过，掉落池保持原样。
+
+> **重要：LuckyBlockTACZ 与 Lucky Block VPB 二选一，不要同时安装。** 两者分别是 TACZ 与 VPB 的独立幸运方块。
+
+---
+
 ## 前置要求 (Dependencies)
 
 为了正常运行，你必须安装以下模组：
 *   **[TACZ (Timeless and Classics Zero)](https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero)** (必需, Forge 1.20.1)
 *   **[LRTactical (绿葡萄战术装备)](https://modrinth.com/mod/lr-tactical)** (必需, Forge 1.20.1)
 *   **[DeltaForce Melee Pack (三角洲刀皮)](https://modrinth.com/mod/deltaforce-melee-pack)** (必需, Forge 1.20.1)
+*   **[VPB (Vic's Point Blank)](https://modrinth.com/mod/vics-point-blank)** (可选, Forge 1.20.1 — 安装了才会并入 VPB 掉落池)
 
 ---
 
@@ -59,6 +68,14 @@ Tired of slowly crafting guns in modpacks? Now, all you need is a pickaxe to exp
 * **Ready to Fire**: Items spawn as entities and can be used immediately upon pickup, seamlessly fitting into combat.  
 * **Lightweight**: Adds no unnecessary items or blocks, very modpack-friendly, perfect for adding to your survival world anytime.  
 
+---
+
+## VPB Compatibility
+
+When **[VPB] Vic's Point Blank** is installed, the loot pool is automatically extended with VPB content: **61 firearms, 20 ammo types, 50 attachments, 2 blocks (printer / workstation) and 4 misc items**. No LuckyBlockVPB needed. When VPB is not installed these entries are skipped and the loot pool stays unchanged.
+
+> **Important: install either LuckyBlockTACZ or Lucky Block VPB, not both.** They are separate Lucky Block mods for TACZ and VPB.
+
 ---  
 
 ## Dependencies  
@@ -66,6 +83,7 @@ To run properly, you must have the following mods installed:
 * **[TACZ (Timeless and Classics Zero)](https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero)** (Required, Forge 1.20.1)  
 * **[LRTactical (Green Grape Tactical Gear)](https://modrinth.com/mod/lr-tactical)** (Required, Forge 1.20.1)  
 * **[DeltaForce Melee Pack (Delta Knife Skins)](https://modrinth.com/mod/deltaforce-melee-pack)** (Required, Forge 1.20.1)  
+* **[VPB (Vic's Point Blank)](https://modrinth.com/mod/vics-point-blank)** (Optional, Forge 1.20.1 — enables the VPB loot pool)
 
 ---
 
