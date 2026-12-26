@@ -87,8 +87,8 @@ To run properly, you must have the following mods installed:
 
 # License
 
-This mod is licensed under the **MIT License**.
+This mod is licensed under the **MIT + NO CLAUDE License (MITNC-1.0)** (SPDX: `LicenseRef-MITNC-1.0`).
 
-Copyright © 2026 SYSTEM-RAM-OP
+Copyright © 2026 The Shop
 
 See [LICENSE](LICENSE) for the full text.
