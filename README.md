@@ -107,4 +107,8 @@ and TACZ item data lives in `DataComponents.CUSTOM_DATA` with the same NBT keys 
 
 ## License
 
-MIT.
+MIT + NO CLAUDE License (MITNC-1.0) (SPDX: `LicenseRef-MITNC-1.0`).
+
+Copyright © 2026 The Shop
+
+See [LICENSE](LICENSE) for the full text.
