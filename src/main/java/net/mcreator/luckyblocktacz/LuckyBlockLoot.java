@@ -61,6 +61,7 @@ public class LuckyBlockLoot {
         Kind kind;
         Rarity rarity;
         Rarity forcedRarity;
+        int weight = 1;
 
         LootSet(List<LootEntry> entries, String requiredMod) {
             this(entries, requiredMod, null);
@@ -75,6 +76,11 @@ public class LuckyBlockLoot {
         LootSet tag(String key, Kind kind) {
             this.key = key;
             this.kind = kind;
+            return this;
+        }
+
+        LootSet weight(int w) {
+            this.weight = w;
             return this;
         }
 
@@ -219,7 +225,7 @@ public class LuckyBlockLoot {
         LootSet set = new LootSet(List.of(
             new LootEntry("pointblank:" + id, null, 1, "pointblank"),
             new LootEntry("pointblank:" + ammoId, null, VPB_AMMO_COUNTS.getOrDefault(ammoId, 60), "pointblank")
-        ), "pointblank").tag("vpb_gun:" + id, Kind.VPB_GUN);
+        ), "pointblank").tag("vpb_gun:" + id, Kind.VPB_GUN).weight(LuckyBlockConfig.intOf(LuckyBlockConfig.CROSS_MOD_WEIGHT));
         if (VPB_EPIC_GUNS.contains(id)) {
             set.forcedRarity = Rarity.EPIC;
         } else if (VPB_RARE_GUNS.contains(id)) {
@@ -231,25 +237,25 @@ public class LuckyBlockLoot {
     private static LootSet vpbAmmo(String id, int count) {
         return new LootSet(List.of(
             new LootEntry("pointblank:" + id, null, count, "pointblank")
-        ), "pointblank").tag("vpb_ammo:" + id, Kind.VPB_AMMO);
+        ), "pointblank").tag("vpb_ammo:" + id, Kind.VPB_AMMO).weight(LuckyBlockConfig.intOf(LuckyBlockConfig.CROSS_MOD_WEIGHT));
     }
 
     private static LootSet vpbAttachment(String id) {
         return new LootSet(List.of(
             new LootEntry("pointblank:" + id, null, 1, "pointblank")
-        ), "pointblank").tag("vpb_attachment:" + id, Kind.VPB_ATTACHMENT);
+        ), "pointblank").tag("vpb_attachment:" + id, Kind.VPB_ATTACHMENT).weight(LuckyBlockConfig.intOf(LuckyBlockConfig.CROSS_MOD_WEIGHT));
     }
 
     private static LootSet vpbBlock(String id) {
         return new LootSet(List.of(
             new LootEntry("pointblank:" + id, null, 1, "pointblank")
-        ), "pointblank").tag("vpb_block:" + id, Kind.VPB_BLOCK);
+        ), "pointblank").tag("vpb_block:" + id, Kind.VPB_BLOCK).weight(LuckyBlockConfig.intOf(LuckyBlockConfig.CROSS_MOD_WEIGHT));
     }
 
     private static LootSet vpbMisc(String id) {
         return new LootSet(List.of(
             new LootEntry("pointblank:" + id, null, 1, "pointblank")
-        ), "pointblank").tag("vpb_misc:" + id, Kind.VPB_MISC);
+        ), "pointblank").tag("vpb_misc:" + id, Kind.VPB_MISC).weight(LuckyBlockConfig.intOf(LuckyBlockConfig.CROSS_MOD_WEIGHT));
     }
 
     static {
@@ -1039,15 +1045,28 @@ public class LuckyBlockLoot {
             for (int i = 0; i < weights.length; i++) {
                 List<LootSet> bucket = snapshot.bucket(Rarity.ORDERED[i]);
                 if (weights[i] <= 0 || bucket.isEmpty()) continue;
-                if (roll < weights[i]) return bucket.get(random.nextInt(bucket.size()));
+                if (roll < weights[i]) return pickWeighted(bucket, random);
                 roll -= weights[i];
             }
         }
         for (Rarity rarity : Rarity.ORDERED) {
             List<LootSet> bucket = snapshot.bucket(rarity);
-            if (!bucket.isEmpty()) return bucket.get(random.nextInt(bucket.size()));
+            if (!bucket.isEmpty()) return pickWeighted(bucket, random);
         }
         return snapshot.all.get(random.nextInt(snapshot.all.size()));
+    }
+
+    private static LootSet pickWeighted(List<LootSet> bucket, RandomSource random) {
+        if (bucket == null || bucket.isEmpty()) return null;
+        long total = 0;
+        for (LootSet s : bucket) total += Math.max(1, s.weight);
+        if (total <= 0) return bucket.get(random.nextInt(bucket.size()));
+        int roll = random.nextInt((int) total);
+        for (LootSet s : bucket) {
+            roll -= Math.max(1, s.weight);
+            if (roll < 0) return s;
+        }
+        return bucket.get(bucket.size() - 1);
     }
 
     public static void dropRandomGunAndAmmo(Level level, BlockPos pos) {

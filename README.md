@@ -72,12 +72,14 @@ NeoForge 1.21.1 client.
 
 `config/luckyblocktacz-common.toml`, reloaded on `/lbtacz reload` or on config reload:
 
-* `[general]` — `drop_enabled`, `drop_sets_per_break`, `scatter_radius`
+* `[general]` — `drop_enabled`, `drop_sets_per_break`, `drop_chances`, `scatter_radius`, `vanilla_items_enabled`, `vanilla_weight`, `cross_mod_weight`
 * `[tiers]` — `tier_chances` (4 weights), `tier_weights` (4 × 5 rarity weights)
 * `[rarity]` — per-rarity overrides
 * `[jackpot]` — `enabled`, `min_blocks`, `radius`, `window_seconds`, `reward_sets`
 * `[advancements]` — `enabled`, `collector_target`
 * `[rendering]` — `enabled`, `spin_speed`, `bob_height`, `scale`
+
+`cross_mod_weight`（默认 3，范围 0~16，0=禁用）控制 VPB 交叉条目在各自稀有度桶内的抽取权重。装了 VPB 时，VPB 枪械组合掉率约从 3.9% 提升到 ≈7%；设为 0 则退化为等概率。 / `cross_mod_weight` (default 3, range 0~16, 0=off) controls the pick weight of VPB cross-mod entries inside each rarity bucket. With VPB installed, the VPB gun combo drop rate rises from ≈3.9% to ≈7%; set to 0 to fall back to uniform.
 
 ## API for other mods
 
