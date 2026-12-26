@@ -191,9 +191,34 @@ public class LuckyBlockLoot {
         "m249", "mk14ebr", "mk48", "rhino", "sl8", "spas12", "xm29", "xm3", "xm7"
     );
 
-    private static LootSet vpbGun(String id) {
+    private static final Map<String, Integer> VPB_AMMO_COUNTS = new java.util.HashMap<>();
+    static {
+        VPB_AMMO_COUNTS.put("ammo12gauge", 48);
+        VPB_AMMO_COUNTS.put("ammo338lapua", 20);
+        VPB_AMMO_COUNTS.put("ammo357", 30);
+        VPB_AMMO_COUNTS.put("ammo45acp", 60);
+        VPB_AMMO_COUNTS.put("ammo46", 60);
+        VPB_AMMO_COUNTS.put("ammo50ae", 30);
+        VPB_AMMO_COUNTS.put("ammo50bmg", 12);
+        VPB_AMMO_COUNTS.put("ammo545", 60);
+        VPB_AMMO_COUNTS.put("ammo556", 60);
+        VPB_AMMO_COUNTS.put("ammo57", 60);
+        VPB_AMMO_COUNTS.put("ammo68", 40);
+        VPB_AMMO_COUNTS.put("ammo762", 60);
+        VPB_AMMO_COUNTS.put("ammo762x51", 48);
+        VPB_AMMO_COUNTS.put("ammo9mm", 60);
+        VPB_AMMO_COUNTS.put("ammolasercharge", 16);
+        VPB_AMMO_COUNTS.put("at4_rocket", 2);
+        VPB_AMMO_COUNTS.put("grenade20mm", 8);
+        VPB_AMMO_COUNTS.put("grenade40mm", 6);
+        VPB_AMMO_COUNTS.put("javelin_rocket", 2);
+        VPB_AMMO_COUNTS.put("smaw_rocket", 2);
+    }
+
+    private static LootSet vpbGun(String id, String ammoId) {
         LootSet set = new LootSet(List.of(
-            new LootEntry("pointblank:" + id, null, 1, "pointblank")
+            new LootEntry("pointblank:" + id, null, 1, "pointblank"),
+            new LootEntry("pointblank:" + ammoId, null, VPB_AMMO_COUNTS.getOrDefault(ammoId, 60), "pointblank")
         ), "pointblank").tag("vpb_gun:" + id, Kind.VPB_GUN);
         if (VPB_EPIC_GUNS.contains(id)) {
             set.forcedRarity = Rarity.EPIC;
@@ -608,67 +633,67 @@ public class LuckyBlockLoot {
         LOOT_TABLE.add(vanilla("disc_fragment_5", 1, "LEGENDARY"));
         LOOT_TABLE.add(vanilla("recovery_compass", 1, "LEGENDARY"));
 
-        LOOT_TABLE.add(vpbGun("aa12"));
-        LOOT_TABLE.add(vpbGun("ak12"));
-        LOOT_TABLE.add(vpbGun("ak47"));
-        LOOT_TABLE.add(vpbGun("ak74"));
-        LOOT_TABLE.add(vpbGun("an94"));
-        LOOT_TABLE.add(vpbGun("ar57"));
-        LOOT_TABLE.add(vpbGun("at4"));
-        LOOT_TABLE.add(vpbGun("aug"));
-        LOOT_TABLE.add(vpbGun("aughbar"));
-        LOOT_TABLE.add(vpbGun("ballista"));
-        LOOT_TABLE.add(vpbGun("c14"));
-        LOOT_TABLE.add(vpbGun("citoricxs"));
-        LOOT_TABLE.add(vpbGun("deserteagle"));
-        LOOT_TABLE.add(vpbGun("g3"));
-        LOOT_TABLE.add(vpbGun("g36c"));
-        LOOT_TABLE.add(vpbGun("g36k"));
-        LOOT_TABLE.add(vpbGun("g41"));
-        LOOT_TABLE.add(vpbGun("glock17"));
-        LOOT_TABLE.add(vpbGun("glock18"));
-        LOOT_TABLE.add(vpbGun("gm6lynx"));
-        LOOT_TABLE.add(vpbGun("hk416"));
-        LOOT_TABLE.add(vpbGun("hs12"));
-        LOOT_TABLE.add(vpbGun("javelin"));
-        LOOT_TABLE.add(vpbGun("l96a1"));
-        LOOT_TABLE.add(vpbGun("lamg"));
-        LOOT_TABLE.add(vpbGun("m1014"));
-        LOOT_TABLE.add(vpbGun("m134minigun"));
-        LOOT_TABLE.add(vpbGun("m16a1"));
-        LOOT_TABLE.add(vpbGun("m1911a1"));
-        LOOT_TABLE.add(vpbGun("m249"));
-        LOOT_TABLE.add(vpbGun("m32mgl"));
-        LOOT_TABLE.add(vpbGun("m4a1"));
-        LOOT_TABLE.add(vpbGun("m4a1mod1"));
-        LOOT_TABLE.add(vpbGun("m4sopmodii"));
-        LOOT_TABLE.add(vpbGun("m590"));
-        LOOT_TABLE.add(vpbGun("m870"));
-        LOOT_TABLE.add(vpbGun("m9"));
-        LOOT_TABLE.add(vpbGun("m950"));
-        LOOT_TABLE.add(vpbGun("mk14ebr"));
-        LOOT_TABLE.add(vpbGun("mk48"));
-        LOOT_TABLE.add(vpbGun("mp5"));
-        LOOT_TABLE.add(vpbGun("mp7"));
-        LOOT_TABLE.add(vpbGun("p30l"));
-        LOOT_TABLE.add(vpbGun("p90"));
-        LOOT_TABLE.add(vpbGun("rhino"));
-        LOOT_TABLE.add(vpbGun("ro635"));
-        LOOT_TABLE.add(vpbGun("scarl"));
-        LOOT_TABLE.add(vpbGun("sl8"));
-        LOOT_TABLE.add(vpbGun("smaw"));
-        LOOT_TABLE.add(vpbGun("spas12"));
-        LOOT_TABLE.add(vpbGun("star15"));
-        LOOT_TABLE.add(vpbGun("tmp"));
-        LOOT_TABLE.add(vpbGun("tti_viper"));
-        LOOT_TABLE.add(vpbGun("uar10"));
-        LOOT_TABLE.add(vpbGun("ump45"));
-        LOOT_TABLE.add(vpbGun("usp45"));
-        LOOT_TABLE.add(vpbGun("vector"));
-        LOOT_TABLE.add(vpbGun("wa2000"));
-        LOOT_TABLE.add(vpbGun("xm29"));
-        LOOT_TABLE.add(vpbGun("xm3"));
-        LOOT_TABLE.add(vpbGun("xm7"));
+        LOOT_TABLE.add(vpbGun("aa12", "ammo12gauge"));
+        LOOT_TABLE.add(vpbGun("ak12", "ammo545"));
+        LOOT_TABLE.add(vpbGun("ak47", "ammo762"));
+        LOOT_TABLE.add(vpbGun("ak74", "ammo545"));
+        LOOT_TABLE.add(vpbGun("an94", "ammo545"));
+        LOOT_TABLE.add(vpbGun("ar57", "ammo57"));
+        LOOT_TABLE.add(vpbGun("at4", "at4_rocket"));
+        LOOT_TABLE.add(vpbGun("aug", "ammo556"));
+        LOOT_TABLE.add(vpbGun("aughbar", "ammo556"));
+        LOOT_TABLE.add(vpbGun("ballista", "ammo338lapua"));
+        LOOT_TABLE.add(vpbGun("c14", "ammo338lapua"));
+        LOOT_TABLE.add(vpbGun("citoricxs", "ammo12gauge"));
+        LOOT_TABLE.add(vpbGun("deserteagle", "ammo50ae"));
+        LOOT_TABLE.add(vpbGun("g3", "ammo762x51"));
+        LOOT_TABLE.add(vpbGun("g36c", "ammo556"));
+        LOOT_TABLE.add(vpbGun("g36k", "ammo556"));
+        LOOT_TABLE.add(vpbGun("g41", "ammo556"));
+        LOOT_TABLE.add(vpbGun("glock17", "ammo9mm"));
+        LOOT_TABLE.add(vpbGun("glock18", "ammo9mm"));
+        LOOT_TABLE.add(vpbGun("gm6lynx", "ammo50bmg"));
+        LOOT_TABLE.add(vpbGun("hk416", "ammo556"));
+        LOOT_TABLE.add(vpbGun("hs12", "ammo12gauge"));
+        LOOT_TABLE.add(vpbGun("javelin", "javelin_rocket"));
+        LOOT_TABLE.add(vpbGun("l96a1", "ammo338lapua"));
+        LOOT_TABLE.add(vpbGun("lamg", "ammo556"));
+        LOOT_TABLE.add(vpbGun("m1014", "ammo12gauge"));
+        LOOT_TABLE.add(vpbGun("m134minigun", "ammo762x51"));
+        LOOT_TABLE.add(vpbGun("m16a1", "ammo556"));
+        LOOT_TABLE.add(vpbGun("m1911a1", "ammo45acp"));
+        LOOT_TABLE.add(vpbGun("m249", "ammo556"));
+        LOOT_TABLE.add(vpbGun("m32mgl", "grenade40mm"));
+        LOOT_TABLE.add(vpbGun("m4a1", "ammo556"));
+        LOOT_TABLE.add(vpbGun("m4a1mod1", "ammo556"));
+        LOOT_TABLE.add(vpbGun("m4sopmodii", "ammo556"));
+        LOOT_TABLE.add(vpbGun("m590", "ammo12gauge"));
+        LOOT_TABLE.add(vpbGun("m870", "ammo12gauge"));
+        LOOT_TABLE.add(vpbGun("m9", "ammo9mm"));
+        LOOT_TABLE.add(vpbGun("m950", "ammo9mm"));
+        LOOT_TABLE.add(vpbGun("mk14ebr", "ammo762x51"));
+        LOOT_TABLE.add(vpbGun("mk48", "ammo762x51"));
+        LOOT_TABLE.add(vpbGun("mp5", "ammo9mm"));
+        LOOT_TABLE.add(vpbGun("mp7", "ammo46"));
+        LOOT_TABLE.add(vpbGun("p30l", "ammo9mm"));
+        LOOT_TABLE.add(vpbGun("p90", "ammo57"));
+        LOOT_TABLE.add(vpbGun("rhino", "ammo357"));
+        LOOT_TABLE.add(vpbGun("ro635", "ammo9mm"));
+        LOOT_TABLE.add(vpbGun("scarl", "ammo556"));
+        LOOT_TABLE.add(vpbGun("sl8", "ammo556"));
+        LOOT_TABLE.add(vpbGun("smaw", "smaw_rocket"));
+        LOOT_TABLE.add(vpbGun("spas12", "ammo12gauge"));
+        LOOT_TABLE.add(vpbGun("star15", "ammo556"));
+        LOOT_TABLE.add(vpbGun("tmp", "ammo9mm"));
+        LOOT_TABLE.add(vpbGun("tti_viper", "ammo45acp"));
+        LOOT_TABLE.add(vpbGun("uar10", "ammo762x51"));
+        LOOT_TABLE.add(vpbGun("ump45", "ammo45acp"));
+        LOOT_TABLE.add(vpbGun("usp45", "ammo45acp"));
+        LOOT_TABLE.add(vpbGun("vector", "ammo45acp"));
+        LOOT_TABLE.add(vpbGun("wa2000", "ammo762x51"));
+        LOOT_TABLE.add(vpbGun("xm29", "ammo556"));
+        LOOT_TABLE.add(vpbGun("xm3", "ammo762x51"));
+        LOOT_TABLE.add(vpbGun("xm7", "ammo68"));
 
         LOOT_TABLE.add(vpbAttachment("acog"));
         LOOT_TABLE.add(vpbAttachment("aimpoint"));

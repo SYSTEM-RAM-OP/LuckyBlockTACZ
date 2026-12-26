@@ -16,18 +16,18 @@ This is the native NeoForge 1.21.1 build, not a wrapper around the Forge 1.20.1 
 | TACZ | `tacz-neoforge-1.21.1-1.2.0-hotfix` or newer (required) |
 | lrtactical | optional — adds consumables, throwables, flash shield |
 | delta_wt (DeltaForce Melee Pack) | optional — adds 11 melee weapons |
-| VPB (Vic's Point Blank) | optional — adds 117 VPB loot entries (61 guns, 50 attachments, 2 blocks, 4 misc; no ammo) |
+| VPB (Vic's Point Blank) | optional — adds 117 VPB loot entries (61 guns, each paired with its matching ammo, plus 50 attachments, 2 blocks, 4 misc) |
 
 Optional mods are detected at runtime; their entries are silently skipped when the mod is absent,
 so you never get an empty or broken item.
 
 ## VPB Compatibility / VPB 兼容
 
-When **[VPB] Vic's Point Blank** (`pointblank`) is installed, the loot pool is automatically extended with VPB content: **61 firearms, 50 attachments, 2 blocks (printer / workstation) and 4 misc items**. No LuckyBlockVPB needed — if VPB is absent these entries are skipped and the loot pool stays unchanged (TACZ-only). VPB ammo is not added.
+When **[VPB] Vic's Point Blank** (`pointblank`) is installed, the loot pool is automatically extended with VPB content: **61 firearms, 50 attachments, 2 blocks (printer / workstation) and 4 misc items**. No LuckyBlockVPB needed — if VPB is absent these entries are skipped and the loot pool stays unchanged (TACZ-only). Each VPB gun drops together with its **matching VPB ammo**.
 
 > **Important: install either LuckyBlockTACZ or Lucky Block VPB, not both.** They are separate Lucky Block mods for TACZ and VPB.
 
-安装 **[VPB] Vic's Point Blank**（`pointblank`）后，掉落池会自动并入 VPB 的内容：**61 把枪械、50 种配件、2 个方块（printer / workstation）与 4 种杂物**，无需安装 Lucky Block VPB。未安装 VPB 时这些条目自动跳过，掉落池保持原样（仅 TACZ）。VPB 弹药不加入掉落池。
+安装 **[VPB] Vic's Point Blank**（`pointblank`）后，掉落池会自动并入 VPB 的内容：**61 把枪械、50 种配件、2 个方块（printer / workstation）与 4 种杂物**，无需安装 Lucky Block VPB。未安装 VPB 时这些条目自动跳过，掉落池保持原样（仅 TACZ）。每把 VPB 枪械掉落时都会**同时附带其对应的 VPB 弹药**。
 
 > **重要：LuckyBlockTACZ 与 Lucky Block VPB 二选一，不要同时安装。** 两者分别是 TACZ 与 VPB 的独立幸运方块。
 
