@@ -1,0 +1,59 @@
+name: Update Modrinth License
+
+on:
+  workflow_dispatch:
+    inputs:
+      license_id:
+        description: "SPDX license id to apply (default: LicenseRef-MITNC-1.0)"
+        required: false
+        default: "LicenseRef-MITNC-1.0"
+      license_url:
+        description: "License URL to apply"
+        required: false
+        default: "https://github.com/SYSTEM-RAM-OP/LuckyBlockTACZ/blob/forge/LICENSE"
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Patch Modrinth project license
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          LICENSE_ID: ${{ inputs.license_id }}
+          LICENSE_URL: ${{ inputs.license_url }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          UA="SYSTEM-RAM-OP/LuckyBlockTACZ-license-sync"
+          PROJECT="J1g7TRaI"
+          API="https://api.modrinth.com/v2/project/${PROJECT}"
+
+          echo "== token check (GET /v2/user) =="
+          UCODE=$(curl -sS -o /tmp/user.txt -w "%{http_code}" -H "Authorization: Bearer ${MODRINTH_TOKEN}" -H "User-Agent: ${UA}" https://api.modrinth.com/v2/user || true)
+          echo "HTTP ${UCODE}"
+          head -c 400 /tmp/user.txt || true
+          echo
+
+          echo "== before =="
+          curl -sS -H "User-Agent: ${UA}" "${API}" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps(d.get("license"), ensure_ascii=False))'
+
+          BODY=$(python3 -c 'import json,os; print(json.dumps({"license_id": os.environ["LICENSE_ID"], "license_url": os.environ["LICENSE_URL"]}))')
+          echo "== request =="
+          echo "${BODY}"
+
+          CODE=$(curl -sS -o /tmp/resp.txt -w "%{http_code}" -X PATCH "${API}" \
+            -H "Authorization: Bearer ${MODRINTH_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -H "User-Agent: ${UA}" \
+            -d "${BODY}")
+          echo "HTTP ${CODE}"
+          cat /tmp/resp.txt || true
+          echo
+
+          echo "== after =="
+          curl -sS -H "User-Agent: ${UA}" "${API}" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps(d.get("license"), ensure_ascii=False))'
+
+          if [ "${CODE}" != "204" ] && [ "${CODE}" != "200" ]; then
+            echo "PATCH failed with HTTP ${CODE}" >&2
+            exit 1
+          fi
