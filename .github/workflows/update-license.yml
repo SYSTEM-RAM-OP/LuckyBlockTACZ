@@ -28,6 +28,12 @@ jobs:
           PROJECT="J1g7TRaI"
           API="https://api.modrinth.com/v2/project/${PROJECT}"
 
+          echo "== token check (GET /v2/user) =="
+          UCODE=$(curl -sS -o /tmp/user.txt -w "%{http_code}" -H "Authorization: Bearer ${MODRINTH_TOKEN}" -H "User-Agent: ${UA}" https://api.modrinth.com/v2/user || true)
+          echo "HTTP ${UCODE}"
+          head -c 400 /tmp/user.txt || true
+          echo
+
           echo "== before =="
           curl -sS -H "User-Agent: ${UA}" "${API}" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(json.dumps(d.get("license"), ensure_ascii=False))'
 
