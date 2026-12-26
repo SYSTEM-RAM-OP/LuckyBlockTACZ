@@ -670,27 +670,6 @@ public class LuckyBlockLoot {
         LOOT_TABLE.add(vpbGun("xm3"));
         LOOT_TABLE.add(vpbGun("xm7"));
 
-        LOOT_TABLE.add(vpbAmmo("ammo12gauge", 48));
-        LOOT_TABLE.add(vpbAmmo("ammo338lapua", 20));
-        LOOT_TABLE.add(vpbAmmo("ammo357", 30));
-        LOOT_TABLE.add(vpbAmmo("ammo45acp", 60));
-        LOOT_TABLE.add(vpbAmmo("ammo46", 60));
-        LOOT_TABLE.add(vpbAmmo("ammo50ae", 30));
-        LOOT_TABLE.add(vpbAmmo("ammo50bmg", 12));
-        LOOT_TABLE.add(vpbAmmo("ammo545", 60));
-        LOOT_TABLE.add(vpbAmmo("ammo556", 60));
-        LOOT_TABLE.add(vpbAmmo("ammo57", 60));
-        LOOT_TABLE.add(vpbAmmo("ammo68", 40));
-        LOOT_TABLE.add(vpbAmmo("ammo762", 60));
-        LOOT_TABLE.add(vpbAmmo("ammo762x51", 48));
-        LOOT_TABLE.add(vpbAmmo("ammo9mm", 60));
-        LOOT_TABLE.add(vpbAmmo("ammolasercharge", 16));
-        LOOT_TABLE.add(vpbAmmo("at4_rocket", 2));
-        LOOT_TABLE.add(vpbAmmo("grenade20mm", 8));
-        LOOT_TABLE.add(vpbAmmo("grenade40mm", 6));
-        LOOT_TABLE.add(vpbAmmo("javelin_rocket", 2));
-        LOOT_TABLE.add(vpbAmmo("smaw_rocket", 2));
-
         LOOT_TABLE.add(vpbAttachment("acog"));
         LOOT_TABLE.add(vpbAttachment("aimpoint"));
         LOOT_TABLE.add(vpbAttachment("aimpoint_t2"));

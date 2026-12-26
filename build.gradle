@@ -12,7 +12,7 @@ repositories {
     maven { url = "https://maven.minecraftforge.net/" }
 }
 
-version = '1.0.8'
+version = '1.0.9'
 base.archivesName = "LuckyBlockTACZ"
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -216,8 +216,8 @@ tasks.register('validateLootIds') {
         if (vpbCounts.vpb_guns != vpbGuns.size()) {
             problems << "expected ${vpbGuns.size()} vpbGun entries but found ${vpbCounts.vpb_guns}"
         }
-        if (vpbCounts.vpb_ammo != vpbAmmo.size()) {
-            problems << "expected ${vpbAmmo.size()} vpbAmmo entries but found ${vpbCounts.vpb_ammo}"
+        if (vpbCounts.vpb_ammo != 0) {
+            problems << "VPB ammo is disabled and must not be added, but found ${vpbCounts.vpb_ammo} vpbAmmo entries"
         }
         if (vpbCounts.vpb_attachments != vpbAttachments.size()) {
             problems << "expected ${vpbAttachments.size()} vpbAttachment entries but found ${vpbCounts.vpb_attachments}"
