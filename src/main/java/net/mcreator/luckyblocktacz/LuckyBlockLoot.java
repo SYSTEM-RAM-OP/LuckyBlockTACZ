@@ -19,6 +19,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 public class LuckyBlockLoot {
 
@@ -30,7 +31,12 @@ public class LuckyBlockLoot {
         MELEE,
         THROWABLE,
         SHIELD,
-        VANILLA
+        VANILLA,
+        VPB_GUN,
+        VPB_AMMO,
+        VPB_ATTACHMENT,
+        VPB_BLOCK,
+        VPB_MISC
     }
 
     private static class LootEntry {
@@ -174,6 +180,51 @@ public class LuckyBlockLoot {
         ), null).tag("vanilla:" + itemId, Kind.VANILLA);
         set.forcedRarity = overrideRarity != null ? Rarity.valueOf(overrideRarity) : null;
         return set;
+    }
+
+    private static final Set<String> VPB_EPIC_GUNS = Set.of(
+        "at4", "gm6lynx", "javelin", "m134minigun", "m32mgl", "smaw", "wa2000"
+    );
+
+    private static final Set<String> VPB_RARE_GUNS = Set.of(
+        "aa12", "an94", "aughbar", "ballista", "deserteagle", "g3", "l96a1", "lamg", "m1014",
+        "m249", "mk14ebr", "mk48", "rhino", "sl8", "spas12", "xm29", "xm3", "xm7"
+    );
+
+    private static LootSet vpbGun(String id) {
+        LootSet set = new LootSet(List.of(
+            new LootEntry("pointblank:" + id, null, 1, "pointblank")
+        ), "pointblank").tag("vpb_gun:" + id, Kind.VPB_GUN);
+        if (VPB_EPIC_GUNS.contains(id)) {
+            set.forcedRarity = Rarity.EPIC;
+        } else if (VPB_RARE_GUNS.contains(id)) {
+            set.forcedRarity = Rarity.RARE;
+        }
+        return set;
+    }
+
+    private static LootSet vpbAmmo(String id, int count) {
+        return new LootSet(List.of(
+            new LootEntry("pointblank:" + id, null, count, "pointblank")
+        ), "pointblank").tag("vpb_ammo:" + id, Kind.VPB_AMMO);
+    }
+
+    private static LootSet vpbAttachment(String id) {
+        return new LootSet(List.of(
+            new LootEntry("pointblank:" + id, null, 1, "pointblank")
+        ), "pointblank").tag("vpb_attachment:" + id, Kind.VPB_ATTACHMENT);
+    }
+
+    private static LootSet vpbBlock(String id) {
+        return new LootSet(List.of(
+            new LootEntry("pointblank:" + id, null, 1, "pointblank")
+        ), "pointblank").tag("vpb_block:" + id, Kind.VPB_BLOCK);
+    }
+
+    private static LootSet vpbMisc(String id) {
+        return new LootSet(List.of(
+            new LootEntry("pointblank:" + id, null, 1, "pointblank")
+        ), "pointblank").tag("vpb_misc:" + id, Kind.VPB_MISC);
     }
 
     static {
@@ -556,6 +607,147 @@ public class LuckyBlockLoot {
         LOOT_TABLE.add(vanilla("echo_shard", 1, "LEGENDARY"));
         LOOT_TABLE.add(vanilla("disc_fragment_5", 1, "LEGENDARY"));
         LOOT_TABLE.add(vanilla("recovery_compass", 1, "LEGENDARY"));
+
+        LOOT_TABLE.add(vpbGun("aa12"));
+        LOOT_TABLE.add(vpbGun("ak12"));
+        LOOT_TABLE.add(vpbGun("ak47"));
+        LOOT_TABLE.add(vpbGun("ak74"));
+        LOOT_TABLE.add(vpbGun("an94"));
+        LOOT_TABLE.add(vpbGun("ar57"));
+        LOOT_TABLE.add(vpbGun("at4"));
+        LOOT_TABLE.add(vpbGun("aug"));
+        LOOT_TABLE.add(vpbGun("aughbar"));
+        LOOT_TABLE.add(vpbGun("ballista"));
+        LOOT_TABLE.add(vpbGun("c14"));
+        LOOT_TABLE.add(vpbGun("citoricxs"));
+        LOOT_TABLE.add(vpbGun("deserteagle"));
+        LOOT_TABLE.add(vpbGun("g3"));
+        LOOT_TABLE.add(vpbGun("g36c"));
+        LOOT_TABLE.add(vpbGun("g36k"));
+        LOOT_TABLE.add(vpbGun("g41"));
+        LOOT_TABLE.add(vpbGun("glock17"));
+        LOOT_TABLE.add(vpbGun("glock18"));
+        LOOT_TABLE.add(vpbGun("gm6lynx"));
+        LOOT_TABLE.add(vpbGun("hk416"));
+        LOOT_TABLE.add(vpbGun("hs12"));
+        LOOT_TABLE.add(vpbGun("javelin"));
+        LOOT_TABLE.add(vpbGun("l96a1"));
+        LOOT_TABLE.add(vpbGun("lamg"));
+        LOOT_TABLE.add(vpbGun("m1014"));
+        LOOT_TABLE.add(vpbGun("m134minigun"));
+        LOOT_TABLE.add(vpbGun("m16a1"));
+        LOOT_TABLE.add(vpbGun("m1911a1"));
+        LOOT_TABLE.add(vpbGun("m249"));
+        LOOT_TABLE.add(vpbGun("m32mgl"));
+        LOOT_TABLE.add(vpbGun("m4a1"));
+        LOOT_TABLE.add(vpbGun("m4a1mod1"));
+        LOOT_TABLE.add(vpbGun("m4sopmodii"));
+        LOOT_TABLE.add(vpbGun("m590"));
+        LOOT_TABLE.add(vpbGun("m870"));
+        LOOT_TABLE.add(vpbGun("m9"));
+        LOOT_TABLE.add(vpbGun("m950"));
+        LOOT_TABLE.add(vpbGun("mk14ebr"));
+        LOOT_TABLE.add(vpbGun("mk48"));
+        LOOT_TABLE.add(vpbGun("mp5"));
+        LOOT_TABLE.add(vpbGun("mp7"));
+        LOOT_TABLE.add(vpbGun("p30l"));
+        LOOT_TABLE.add(vpbGun("p90"));
+        LOOT_TABLE.add(vpbGun("rhino"));
+        LOOT_TABLE.add(vpbGun("ro635"));
+        LOOT_TABLE.add(vpbGun("scarl"));
+        LOOT_TABLE.add(vpbGun("sl8"));
+        LOOT_TABLE.add(vpbGun("smaw"));
+        LOOT_TABLE.add(vpbGun("spas12"));
+        LOOT_TABLE.add(vpbGun("star15"));
+        LOOT_TABLE.add(vpbGun("tmp"));
+        LOOT_TABLE.add(vpbGun("tti_viper"));
+        LOOT_TABLE.add(vpbGun("uar10"));
+        LOOT_TABLE.add(vpbGun("ump45"));
+        LOOT_TABLE.add(vpbGun("usp45"));
+        LOOT_TABLE.add(vpbGun("vector"));
+        LOOT_TABLE.add(vpbGun("wa2000"));
+        LOOT_TABLE.add(vpbGun("xm29"));
+        LOOT_TABLE.add(vpbGun("xm3"));
+        LOOT_TABLE.add(vpbGun("xm7"));
+
+        LOOT_TABLE.add(vpbAmmo("ammo12gauge", 48));
+        LOOT_TABLE.add(vpbAmmo("ammo338lapua", 20));
+        LOOT_TABLE.add(vpbAmmo("ammo357", 30));
+        LOOT_TABLE.add(vpbAmmo("ammo45acp", 60));
+        LOOT_TABLE.add(vpbAmmo("ammo46", 60));
+        LOOT_TABLE.add(vpbAmmo("ammo50ae", 30));
+        LOOT_TABLE.add(vpbAmmo("ammo50bmg", 12));
+        LOOT_TABLE.add(vpbAmmo("ammo545", 60));
+        LOOT_TABLE.add(vpbAmmo("ammo556", 60));
+        LOOT_TABLE.add(vpbAmmo("ammo57", 60));
+        LOOT_TABLE.add(vpbAmmo("ammo68", 40));
+        LOOT_TABLE.add(vpbAmmo("ammo762", 60));
+        LOOT_TABLE.add(vpbAmmo("ammo762x51", 48));
+        LOOT_TABLE.add(vpbAmmo("ammo9mm", 60));
+        LOOT_TABLE.add(vpbAmmo("ammolasercharge", 16));
+        LOOT_TABLE.add(vpbAmmo("at4_rocket", 2));
+        LOOT_TABLE.add(vpbAmmo("grenade20mm", 8));
+        LOOT_TABLE.add(vpbAmmo("grenade40mm", 6));
+        LOOT_TABLE.add(vpbAmmo("javelin_rocket", 2));
+        LOOT_TABLE.add(vpbAmmo("smaw_rocket", 2));
+
+        LOOT_TABLE.add(vpbAttachment("acog"));
+        LOOT_TABLE.add(vpbAttachment("aimpoint"));
+        LOOT_TABLE.add(vpbAttachment("aimpoint_t2"));
+        LOOT_TABLE.add(vpbAttachment("ak_romgrip"));
+        LOOT_TABLE.add(vpbAttachment("ak_suppressor"));
+        LOOT_TABLE.add(vpbAttachment("ar_muzzlebrake"));
+        LOOT_TABLE.add(vpbAttachment("ar_suppressor"));
+        LOOT_TABLE.add(vpbAttachment("ar_suppressor_tan"));
+        LOOT_TABLE.add(vpbAttachment("cantedrail"));
+        LOOT_TABLE.add(vpbAttachment("delta"));
+        LOOT_TABLE.add(vpbAttachment("drake_scope"));
+        LOOT_TABLE.add(vpbAttachment("eaglescope"));
+        LOOT_TABLE.add(vpbAttachment("fn40"));
+        LOOT_TABLE.add(vpbAttachment("foregrip"));
+        LOOT_TABLE.add(vpbAttachment("foregrip_tan"));
+        LOOT_TABLE.add(vpbAttachment("glockstock"));
+        LOOT_TABLE.add(vpbAttachment("gp25"));
+        LOOT_TABLE.add(vpbAttachment("hamr"));
+        LOOT_TABLE.add(vpbAttachment("hawk_scope"));
+        LOOT_TABLE.add(vpbAttachment("heragrip"));
+        LOOT_TABLE.add(vpbAttachment("hi_red"));
+        LOOT_TABLE.add(vpbAttachment("hi_red_zoom"));
+        LOOT_TABLE.add(vpbAttachment("holographic"));
+        LOOT_TABLE.add(vpbAttachment("holographic558"));
+        LOOT_TABLE.add(vpbAttachment("holographic_em"));
+        LOOT_TABLE.add(vpbAttachment("hp_suppressor"));
+        LOOT_TABLE.add(vpbAttachment("m16a3kit"));
+        LOOT_TABLE.add(vpbAttachment("m203launcher"));
+        LOOT_TABLE.add(vpbAttachment("m870modshotgun"));
+        LOOT_TABLE.add(vpbAttachment("m9_stock"));
+        LOOT_TABLE.add(vpbAttachment("moa"));
+        LOOT_TABLE.add(vpbAttachment("moa_hg"));
+        LOOT_TABLE.add(vpbAttachment("operatorreflex"));
+        LOOT_TABLE.add(vpbAttachment("precision_scope"));
+        LOOT_TABLE.add(vpbAttachment("rf_suppressor"));
+        LOOT_TABLE.add(vpbAttachment("rspec"));
+        LOOT_TABLE.add(vpbAttachment("scarl_iss"));
+        LOOT_TABLE.add(vpbAttachment("sg_suppressor"));
+        LOOT_TABLE.add(vpbAttachment("shortgrip"));
+        LOOT_TABLE.add(vpbAttachment("smg_muzzlebrake"));
+        LOOT_TABLE.add(vpbAttachment("smg_suppressor"));
+        LOOT_TABLE.add(vpbAttachment("spear"));
+        LOOT_TABLE.add(vpbAttachment("spearblack"));
+        LOOT_TABLE.add(vpbAttachment("specter"));
+        LOOT_TABLE.add(vpbAttachment("srs"));
+        LOOT_TABLE.add(vpbAttachment("star15mod3receiver"));
+        LOOT_TABLE.add(vpbAttachment("stubbygriptan"));
+        LOOT_TABLE.add(vpbAttachment("ulg99cannon"));
+        LOOT_TABLE.add(vpbAttachment("wolf_scope"));
+        LOOT_TABLE.add(vpbAttachment("xm7_suppressor"));
+
+        LOOT_TABLE.add(vpbBlock("printer"));
+        LOOT_TABLE.add(vpbBlock("workstation"));
+        LOOT_TABLE.add(vpbMisc("guninternals"));
+        LOOT_TABLE.add(vpbMisc("gunmetal_mesh"));
+        LOOT_TABLE.add(vpbMisc("gunmetal_nugget"));
+        LOOT_TABLE.add(vpbMisc("processor"));
     }
 
     public static synchronized void rebuildCache() {
@@ -686,6 +878,16 @@ public class LuckyBlockLoot {
                 return fallback(LuckyBlockConfig.enumOf(LuckyBlockConfig.THROWABLE_RARITY));
             case VANILLA:
                 return Rarity.COMMON;
+            case VPB_GUN:
+                return fallback(LuckyBlockConfig.enumOf(LuckyBlockConfig.GUN_RARITY));
+            case VPB_AMMO:
+                return Rarity.COMMON;
+            case VPB_ATTACHMENT:
+                return Rarity.RARE;
+            case VPB_BLOCK:
+                return Rarity.EPIC;
+            case VPB_MISC:
+                return Rarity.COMMON;
             case SHIELD:
             default:
                 return fallback(LuckyBlockConfig.enumOf(LuckyBlockConfig.SHIELD_RARITY));
@@ -721,6 +923,7 @@ public class LuckyBlockLoot {
         if (bare.startsWith("tacz:")) bare = bare.substring(5);
         else if (bare.startsWith("minecraft:")) bare = bare.substring(10);
         else if (bare.startsWith("lrtactical:")) bare = bare.substring(11);
+        else if (bare.startsWith("pointblank:")) bare = bare.substring(11);
         if (bare.indexOf(':') >= 0) return false;
         int colon = setKey.indexOf(':');
         String id = colon >= 0 ? setKey.substring(colon + 1) : setKey;
@@ -877,7 +1080,7 @@ public class LuckyBlockLoot {
         boolean gun = false;
         boolean epic = false;
         for (LootSet set : chosen) {
-            if (set.kind == Kind.GUN || set.kind == Kind.GUN_WITH_ATTACHMENT) gun = true;
+            if (set.kind == Kind.GUN || set.kind == Kind.GUN_WITH_ATTACHMENT || set.kind == Kind.VPB_GUN) gun = true;
             Rarity rarity = set.rarity;
             if (rarity != null && rarity.index() >= Rarity.EPIC.index()) epic = true;
         }
