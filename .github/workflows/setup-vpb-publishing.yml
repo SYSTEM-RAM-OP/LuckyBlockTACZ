@@ -73,6 +73,7 @@ jobs:
                       "issues_url": "https://github.com/SYSTEM-RAM-OP/LuckyBlockVPB/issues",
                       "project_type": "mod",
                       "additional_categories": [],
+                      "initial_versions": [],
                   }
                   icon = requests.get(
                       "https://raw.githubusercontent.com/SYSTEM-RAM-OP/LuckyBlockVPB/forge/src/main/resources/logo.png",
