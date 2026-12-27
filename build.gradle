@@ -12,7 +12,7 @@ repositories {
     maven { url = "https://maven.minecraftforge.net/" }
 }
 
-version = '1.0.11'
+version = '1.0.12'
 base.archivesName = "LuckyBlockTACZ"
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -76,7 +76,6 @@ jar {
 }
 
 def lootReferenceFile = file('tools/reference-ids.json')
-def vpbReferenceFile = file('tools/vpb-reference-ids.json')
 def lootSourceFile = file('src/main/java/net/mcreator/luckyblocktacz/LuckyBlockLoot.java')
 
 tasks.register('validateLootIds') {
@@ -85,29 +84,19 @@ tasks.register('validateLootIds') {
 
     inputs.file(lootSourceFile)
     inputs.file(lootReferenceFile)
-    inputs.file(vpbReferenceFile)
 
     onlyIf {
-        lootReferenceFile.exists() && vpbReferenceFile.exists() && !providers.gradleProperty('skipLootIdValidation').map { it.toBoolean() }.getOrElse(false)
+        lootReferenceFile.exists() && !providers.gradleProperty('skipLootIdValidation').map { it.toBoolean() }.getOrElse(false)
     }
 
     doLast {
         def reference = new groovy.json.JsonSlurper().parse(lootReferenceFile)
-        def vpbReference = new groovy.json.JsonSlurper().parse(vpbReferenceFile)
         def source = lootSourceFile.getText('UTF-8')
         def guns = reference.guns
         def attachments = reference.attachments as List
         def lrtactical = reference.lrtactical
         def deltaMelee = reference.delta_wt_melee as List
         def vanillaItems = (reference.vanilla_items as List) ?: []
-        def vpbGuns = vpbReference.guns as List
-        def vpbAmmo = vpbReference.ammo as List
-        def vpbAttachments = vpbReference.attachments as List
-        def vpbBlocks = vpbReference.blocks as List
-        def vpbMisc = (vpbReference.misc as List) ?: []
-        def vpbBlockSet = vpbBlocks as Set
-        def vpbMiscSet = vpbMisc as Set
-        def vpbCounts = [vpb_guns: 0, vpb_ammo: 0, vpb_attachments: 0, vpb_blocks: 0, vpb_misc: 0]
         def problems = []
 
         def each = { String regex, Closure action ->
@@ -178,65 +167,15 @@ tasks.register('validateLootIds') {
             }
         }
 
-        each(/LOOT_TABLE\.add\(vpbGun\("([^"]+)",\s*"([^"]+)"\)\)/) { m ->
-            vpbCounts.vpb_guns = vpbCounts.vpb_guns + 1
-            if (!vpbGuns.contains(m.group(1))) {
-                problems << "vpb gun '${m.group(1)}' is not in vpb-reference-ids.json"
-            }
-            // VPB 枪必须与对应 VPB 弹药配对同时掉落（用户要求：要同时掉落对应 VPB 的枪械和子弹）
-            if (!vpbAmmo.contains(m.group(2))) {
-                problems << "vpb gun '${m.group(1)}' is paired with ammo '${m.group(2)}' which is not in vpb-reference-ids.json"
-            }
-        }
-
-        each(/LOOT_TABLE\.add\(vpbAmmo\("([^"]+)",\s*\d+\)\)/) { m ->
-            vpbCounts.vpb_ammo = vpbCounts.vpb_ammo + 1
-            if (!vpbAmmo.contains(m.group(1))) {
-                problems << "vpb ammo '${m.group(1)}' is not in vpb-reference-ids.json"
-            }
-        }
-
-        each(/LOOT_TABLE\.add\(vpbAttachment\("([^"]+)"\)\)/) { m ->
-            vpbCounts.vpb_attachments = vpbCounts.vpb_attachments + 1
-            if (!vpbAttachments.contains(m.group(1))) {
-                problems << "vpb attachment '${m.group(1)}' is not in vpb-reference-ids.json"
-            }
-        }
-
-        each(/LOOT_TABLE\.add\(vpbBlock\("([^"]+)"\)\)/) { m ->
-            vpbCounts.vpb_blocks = vpbCounts.vpb_blocks + 1
-            if (!vpbBlockSet.contains(m.group(1))) {
-                problems << "vpb block '${m.group(1)}' is not in vpb-reference-ids.json blocks"
-            }
-        }
-
-        each(/LOOT_TABLE\.add\(vpbMisc\("([^"]+)"\)\)/) { m ->
-            vpbCounts.vpb_misc = vpbCounts.vpb_misc + 1
-            if (!vpbMiscSet.contains(m.group(1))) {
-                problems << "vpb misc '${m.group(1)}' is not in vpb-reference-ids.json misc"
-            }
-        }
-
-        if (vpbCounts.vpb_guns != vpbGuns.size()) {
-            problems << "expected ${vpbGuns.size()} vpbGun entries but found ${vpbCounts.vpb_guns}"
-        }
-        if (vpbCounts.vpb_ammo != 0) {
-            problems << "VPB ammo must be paired with its gun via vpbGun(gun, ammo), not added as standalone vpbAmmo entries (found ${vpbCounts.vpb_ammo})"
-        }
-        if (vpbCounts.vpb_attachments != vpbAttachments.size()) {
-            problems << "expected ${vpbAttachments.size()} vpbAttachment entries but found ${vpbCounts.vpb_attachments}"
-        }
-        if (vpbCounts.vpb_blocks != vpbBlocks.size()) {
-            problems << "expected ${vpbBlocks.size()} vpbBlock entries but found ${vpbCounts.vpb_blocks}"
-        }
-        if (vpbCounts.vpb_misc != vpbMisc.size()) {
-            problems << "expected ${vpbMisc.size()} vpbMisc entries but found ${vpbCounts.vpb_misc}"
+        if (source.contains('vpbGun(') || source.contains('vpbAmmo(') || source.contains('vpbAttachment(')
+                || source.contains('vpbBlock(') || source.contains('vpbMisc(')) {
+            problems << "cross-mod VPB loot entries are not allowed: Lucky Block TACZ only manages its own pool"
         }
 
         if (!problems.isEmpty()) {
             throw new GradleException("validateLootIds failed:\n  - " + problems.join("\n  - "))
         }
-        logger.lifecycle("validateLootIds: OK (guns=${guns.size()}, attachments=${attachments.size()}, consumables=${(lrtactical.consumable as List).size()}, vanilla=${vanillaItems.size()}, vpb_guns=${vpbCounts.vpb_guns}, vpb_ammo=${vpbCounts.vpb_ammo}, vpb_attachments=${vpbCounts.vpb_attachments}, vpb_blocks=${vpbCounts.vpb_blocks}, vpb_misc=${vpbCounts.vpb_misc})")
+        logger.lifecycle("validateLootIds: OK (guns=${guns.size()}, attachments=${attachments.size()}, consumables=${(lrtactical.consumable as List).size()}, vanilla=${vanillaItems.size()})")
     }
 }
 

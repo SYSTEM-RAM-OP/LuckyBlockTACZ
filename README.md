@@ -18,11 +18,13 @@
 
 ---
 
-## VPB 兼容 (VPB Compatibility)
+## 兼容与共存 (Compatibility & Coexistence)
 
-安装了 **[VPB] Vic's Point Blank** 时，掉落池会自动并入 VPB 的内容：**61 把枪械、50 种配件、2 个方块（printer / workstation）与 4 种杂物**，无需安装 Lucky Block VPB。未安装 VPB 时这些条目自动跳过，掉落池保持原样。每把 VPB 枪械掉落时都会**同时附带其对应的 VPB 弹药**（枪 + 弹药配对，和 TACZ 枪械一致）。
+本模组**只负责原版 + TACZ 的掉落池**（TACZ 枪械与对应弹药、TACZ 配件、LRTactical 战术装备、DeltaForce 近战刀皮、原版物品与它们的幸运方块），不并入 VPB 物品。
 
-> **重要：LuckyBlockTACZ 与 Lucky Block VPB 二选一，不要同时安装。** 两者分别是 TACZ 与 VPB 的独立幸运方块。
+*   **与 Lucky Block VPB 共存**：两个模组**可以同时安装**，各管各的掉落池——LuckyBlockTACZ 只掉原版 + TACZ 内容，[Lucky Block VPB](https://github.com/SYSTEM-RAM-OP/LuckyBlockVPB) 只掉原版 + VPB 内容，互不交叉、不会重复掉落。
+*   **共享标签页**：创造模式物品栏只有一个幸运方块标签页（`luckyblocktacz:lucky_block_tacz_tab`，由本模组创建）。同时安装 Lucky Block VPB 时，Lucky Block VPB 不会另建标签页，而是把它的幸运方块挂到这个共享标签页里。
+*   **依赖不同**：本模组前置为 TACZ，Lucky Block VPB 前置为 VPB；只需要装你实际拥有的那套掉落池对应的模组即可。
 
 ---
 
@@ -32,7 +34,6 @@
 *   **[TACZ (Timeless and Classics Zero)](https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero)** (必需, Forge 1.20.1)
 *   **[LRTactical (绿葡萄战术装备)](https://modrinth.com/mod/lr-tactical)** (必需, Forge 1.20.1)
 *   **[DeltaForce Melee Pack (三角洲刀皮)](https://modrinth.com/mod/deltaforce-melee-pack)** (必需, Forge 1.20.1)
-*   **[VPB (Vic's Point Blank)](https://modrinth.com/mod/vics-point-blank)** (可选, Forge 1.20.1 — 安装了才会并入 VPB 掉落池)
 
 ---
 
@@ -48,7 +49,6 @@
 
 *   本模组为**非官方** TACZ 附属，代码逻辑基于 Forge 1.20.1 编写。
 *   如果你的整合包里还有其他第三方 TACZ 枪包，它们**不会**自动加入掉落池（掉落池基于当前扫描的 JSON 生成）。
-*   **VPB 掉率**：装了 VPB 时，`cross_mod_weight` 配置（`config/luckyblocktacz-common.toml` 的 `[general]`，默认 3，范围 0~16，0=禁用）控制 VPB 条目在各自稀有度桶内的抽取权重——默认 3 时 VPB 枪械组合掉率约从 3.9% 提升到 ≈7%。
 
 ---
 *作者：SYSTEM-RAM-OP | 欢迎在整合包中自由使用本模组！*
@@ -71,11 +71,13 @@ Tired of slowly crafting guns in modpacks? Now, all you need is a pickaxe to exp
 
 ---
 
-## VPB Compatibility
+## Compatibility & Coexistence
 
-When **[VPB] Vic's Point Blank** is installed, the loot pool is automatically extended with VPB content: **61 firearms, 50 attachments, 2 blocks (printer / workstation) and 4 misc items**. No LuckyBlockVPB needed. When VPB is not installed these entries are skipped and the loot pool stays unchanged. Each VPB gun drops together with its **matching VPB ammo** (paired, just like TACZ guns).
+This mod **only manages the vanilla + TACZ loot pool** (TACZ guns with matching ammo, TACZ attachments, LRTactical gear, DeltaForce melee skins, vanilla items and their lucky block). VPB items are not mixed into it.
 
-> **Important: install either LuckyBlockTACZ or Lucky Block VPB, not both.** They are separate Lucky Block mods for TACZ and VPB.
+* **Coexists with Lucky Block VPB**: the two mods **can be installed together**, each managing its own loot pool — LuckyBlockTACZ only drops vanilla + TACZ content, [Lucky Block VPB](https://github.com/SYSTEM-RAM-OP/LuckyBlockVPB) only drops vanilla + VPB content. No cross entries, no duplicate drops.
+* **Shared creative tab**: there is one lucky block tab in the creative inventory (`luckyblocktacz:lucky_block_tacz_tab`, created by this mod). When Lucky Block VPB is also installed it does not create a second tab; it appends its lucky block to this shared tab instead.
+* **Different dependencies**: this mod requires TACZ; Lucky Block VPB requires VPB. Install whichever set of drops you actually own.
 
 ---  
 
@@ -84,7 +86,6 @@ To run properly, you must have the following mods installed:
 * **[TACZ (Timeless and Classics Zero)](https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero)** (Required, Forge 1.20.1)  
 * **[LRTactical (Green Grape Tactical Gear)](https://modrinth.com/mod/lr-tactical)** (Required, Forge 1.20.1)  
 * **[DeltaForce Melee Pack (Delta Knife Skins)](https://modrinth.com/mod/deltaforce-melee-pack)** (Required, Forge 1.20.1)  
-* **[VPB (Vic's Point Blank)](https://modrinth.com/mod/vics-point-blank)** (Optional, Forge 1.20.1 — enables the VPB loot pool)
 
 ---
 
@@ -100,7 +101,6 @@ To run properly, you must have the following mods installed:
 
 * This mod is an **unofficial** TACZ add-on, with code logic based on Forge 1.20.1.
 * If your modpack also has other third-party TACZ gun packs, they **will not** be automatically added to the drop pool (the drop pool is generated based on currently scanned JSON).
-* **VPB drop rate**: with VPB installed, the `cross_mod_weight` config (`[general]` in `config/luckyblocktacz-common.toml`, default 3, range 0~16, 0=off) controls the pick weight of VPB entries inside each rarity bucket — at the default 3 the VPB gun combo drop rate rises from ≈3.9% to ≈7%.
 
 ---
 *Author: SYSTEM-RAM-OP | Feel free to use this mod in your modpack!*
