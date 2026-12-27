@@ -31,7 +31,7 @@ jobs:
           ACTION: ${{ inputs.action }}
         run: |
           python3 - <<'PY'
-          import base64, os, sys, requests
+          import base64, json, os, sys, requests
           from nacl.public import PublicKey, SealedBox
 
           action = os.environ.get("ACTION", "all")
@@ -74,21 +74,19 @@ jobs:
                       "project_type": "mod",
                       "additional_categories": [],
                   }
-                  r = requests.post(f"{MR}/project", headers=mr_headers(), json=payload, timeout=60)
+                  icon = requests.get(
+                      "https://raw.githubusercontent.com/SYSTEM-RAM-OP/LuckyBlockVPB/forge/src/main/resources/logo.png",
+                      timeout=30).content
+                  r = requests.post(f"{MR}/project", headers=mr_headers(),
+                                    data={"data": json.dumps(payload)},
+                                    files={"icon": ("logo.png", icon, "image/png")},
+                                    timeout=120)
                   print("MODRINTH_CREATE_STATUS", r.status_code)
                   print(r.text[:800])
                   if r.status_code not in (200, 201):
                       sys.exit("Failed to create Modrinth project")
                   project_id = r.json()["id"]
                   print("MODRINTH_PROJECT_CREATED", project_id)
-              # icon
-              icon = requests.get(
-                  "https://raw.githubusercontent.com/SYSTEM-RAM-OP/LuckyBlockVPB/forge/src/main/resources/logo.png",
-                  timeout=30).content
-              r = requests.patch(f"{MR}/project/{project_id}/icon",
-                                 headers=mr_headers(),
-                                 files={"icon": ("logo.png", icon, "image/png")}, timeout=60)
-              print("MODRINTH_ICON_STATUS", r.status_code, r.text[:300])
 
           if action in ("all", "copy-secrets"):
               key = requests.get(f"https://api.github.com/repos/{REPO}/actions/secrets/public-key",
