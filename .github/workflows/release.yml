@@ -99,10 +99,8 @@ jobs:
           java: 21
           modrinth-dependencies: |
             SzzJttH8(required)
-            og4KPYmA(optional)
           curseforge-dependencies: |
             1028108(required)
-            961053(optional)
 
           modrinth-id: J1g7TRaI
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}

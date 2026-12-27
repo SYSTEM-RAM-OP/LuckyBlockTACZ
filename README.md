@@ -16,20 +16,23 @@ This is the native NeoForge 1.21.1 build, not a wrapper around the Forge 1.20.1 
 | TACZ | `tacz-neoforge-1.21.1-1.2.0-hotfix` or newer (required) |
 | lrtactical | optional — adds consumables, throwables, flash shield |
 | delta_wt (DeltaForce Melee Pack) | optional — adds 11 melee weapons |
-| VPB (Vic's Point Blank) | optional — adds 117 VPB loot entries (61 guns, each paired with its matching ammo, plus 50 attachments, 2 blocks, 4 misc) |
 
 Optional mods are detected at runtime; their entries are silently skipped when the mod is absent,
 so you never get an empty or broken item.
 
-## VPB Compatibility / VPB 兼容
+## Compatibility & Coexistence / 兼容与共存
 
-When **[VPB] Vic's Point Blank** (`pointblank`) is installed, the loot pool is automatically extended with VPB content: **61 firearms, 50 attachments, 2 blocks (printer / workstation) and 4 misc items**. No LuckyBlockVPB needed — if VPB is absent these entries are skipped and the loot pool stays unchanged (TACZ-only). Each VPB gun drops together with its **matching VPB ammo**.
+This mod **only manages the vanilla + TACZ loot pool** (TACZ guns with matching ammo, TACZ attachments, lrtactical gear, delta_wt melee skins, vanilla items and the lucky block). VPB items are not mixed into it.
 
-> **Important: install either LuckyBlockTACZ or Lucky Block VPB, not both.** They are separate Lucky Block mods for TACZ and VPB.
+* **Coexists with Lucky Block VPB**: the two mods **can be installed together**, each managing its own loot pool — LuckyBlockTACZ only drops vanilla + TACZ content, [Lucky Block VPB](https://github.com/SYSTEM-RAM-OP/LuckyBlockVPB) only drops vanilla + VPB content. No cross entries, no duplicate drops.
+* **Shared creative tab**: there is one lucky block tab (`luckyblocktacz:lucky_block_tacz_tab`, created by this mod). When Lucky Block VPB is also installed it does not create a second tab; it appends its lucky block to this shared tab instead.
+* **Different dependencies**: this mod requires TACZ; Lucky Block VPB requires VPB. Install whichever set of drops you actually own.
 
-安装 **[VPB] Vic's Point Blank**（`pointblank`）后，掉落池会自动并入 VPB 的内容：**61 把枪械、50 种配件、2 个方块（printer / workstation）与 4 种杂物**，无需安装 Lucky Block VPB。未安装 VPB 时这些条目自动跳过，掉落池保持原样（仅 TACZ）。每把 VPB 枪械掉落时都会**同时附带其对应的 VPB 弹药**。
+本模组**只负责原版 + TACZ 的掉落池**（TACZ 枪械与对应弹药、TACZ 配件、lrtactical 战术装备、delta_wt 近战刀皮、原版物品与幸运方块），不并入 VPB 物品。
 
-> **重要：LuckyBlockTACZ 与 Lucky Block VPB 二选一，不要同时安装。** 两者分别是 TACZ 与 VPB 的独立幸运方块。
+* **与 Lucky Block VPB 共存**：两个模组**可以同时安装**，各管各的掉落池——LuckyBlockTACZ 只掉原版 + TACZ 内容，[Lucky Block VPB](https://github.com/SYSTEM-RAM-OP/LuckyBlockVPB) 只掉原版 + VPB 内容，互不交叉、不会重复掉落。
+* **共享标签页**：创造模式物品栏只有一个幸运方块标签页（`luckyblocktacz:lucky_block_tacz_tab`，由本模组创建）。同时安装 Lucky Block VPB 时，它不会另建标签页，而是把它的幸运方块挂到这个共享标签页里。
+* **依赖不同**：本模组前置为 TACZ，Lucky Block VPB 前置为 VPB；只需要装你实际拥有的那套掉落池对应的模组即可。
 
 ## Build
 
@@ -38,7 +41,7 @@ gradlew.bat build        # Windows
 ./gradlew build          # Linux / macOS
 ```
 
-Output: `build/libs/luckyblocktacz-1.0.5.jar`. Drop it into `mods/` next to TACZ.
+Output: `build/libs/luckyblocktacz-1.0.10.jar`. Drop it into `mods/` next to TACZ.
 
 `runClient` / `runServer` / `runData` are available. `runClient` will **not** work with TACZ installed
 because TACZ ships its own mixins that conflict with the dev environment — always test in a real
@@ -72,14 +75,12 @@ NeoForge 1.21.1 client.
 
 `config/luckyblocktacz-common.toml`, reloaded on `/lbtacz reload` or on config reload:
 
-* `[general]` — `drop_enabled`, `drop_sets_per_break`, `drop_chances`, `scatter_radius`, `vanilla_items_enabled`, `vanilla_weight`, `cross_mod_weight`
+* `[general]` — `drop_enabled`, `drop_sets_per_break`, `drop_chances`, `scatter_radius`, `vanilla_items_enabled`, `vanilla_weight`
 * `[tiers]` — `tier_chances` (4 weights), `tier_weights` (4 × 5 rarity weights)
 * `[rarity]` — per-rarity overrides
 * `[jackpot]` — `enabled`, `min_blocks`, `radius`, `window_seconds`, `reward_sets`
 * `[advancements]` — `enabled`, `collector_target`
 * `[rendering]` — `enabled`, `spin_speed`, `bob_height`, `scale`
-
-`cross_mod_weight`（默认 3，范围 0~16，0=禁用）控制 VPB 交叉条目在各自稀有度桶内的抽取权重。装了 VPB 时，VPB 枪械组合掉率约从 3.9% 提升到 ≈7%；设为 0 则退化为等概率。 / `cross_mod_weight` (default 3, range 0~16, 0=off) controls the pick weight of VPB cross-mod entries inside each rarity bucket. With VPB installed, the VPB gun combo drop rate rises from ≈3.9% to ≈7%; set to 0 to fall back to uniform.
 
 ## API for other mods
 

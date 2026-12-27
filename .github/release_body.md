@@ -1,47 +1,43 @@
-# LuckyBlockTACZ 1.0.9 — NeoForge 1.21.1
+# LuckyBlockTACZ 1.0.10 — NeoForge 1.21.1
 
 ## 概述
-**提高 VPB 交叉掉落概率。** 新增 `cross_mod_weight` 配置（默认 3，范围 0~16，0=禁用）。装上 VPB 时，VPB 枪械/配件/方块/杂物在各自稀有度桶内**按权重抽取**（不再与原版条目等概率竞争），VPB 枪械组合的掉率约从 3.9% 提升到 ≈7%。
+**改为"共存 + 共享标签页"策略：各管各的掉落池。** LuckyBlockTACZ 只负责原版 + TACZ 内容，移除全部 VPB 交叉掉落条目；与 Lucky Block VPB 可同时安装。
 
-## 新增
-- **`cross_mod_weight` 配置**：控制交叉模组条目（本模组掉落的 VPB 条目）在同一稀有度内的抽取权重。默认 3，设为 0 则退化为等概率（与 1.0.8 行为一致）。
-
-## 修复
-- 其他内容不变：TACZ 掉落池、掉落概率、原版物品池、配置、进度与渲染保持原样。
+## 变更
+- **移除 VPB 交叉掉落**：掉落池不再并入 VPB 枪械/弹药/配件/方块/杂物（移除 61 把 VPB 枪 + 50 个 VPB 配件 + 2 个 VPB 方块 + 4 个 VPB 杂物）。本模组的掉落池只包含：原版物品、TACZ 枪械与对应弹药、TACZ 配件、LRTactical 战术装备、DeltaForce 近战刀皮。
+- **移除 `cross_mod_weight` 配置**：交叉模组概率加权已无意义，配置项删除。
+- **共存共享标签页**：LuckyBlockTACZ 始终创建 `luckyblocktacz:lucky_block_tacz_tab` 标签页；同时安装 Lucky Block VPB 时，Lucky Block VPB 会把它的幸运方块挂到这个共享标签页（不另建标签页）。
+- **依赖清理**：发布流程中不再声明 VPB 为可选前置。
+- 掉落概率、配置段、命令、进度与渲染保持原样。
 
 ## 说明
-- **LuckyBlockTACZ 与 Lucky Block VPB 二选一**，不要同时安装。
-- 装 VPB 时自动并入 VPB 的枪械/配件/方块/杂物（61+50+2+4），未装 VPB 时这些条目自动跳过。
+- LuckyBlockTACZ 与 Lucky Block VPB **可以同时安装**，各管各的掉落池，互不交叉也不会重复掉落。
+- 只装 LuckyBlockTACZ 时掉落池只有原版 + TACZ 内容；想要 VPB 掉落请另外安装 Lucky Block VPB。
 
 ## 依赖
 - NeoForge 21.1.x（基于 21.1.249 构建）、Minecraft 1.21.1
 - TaCZ（永恒枪械工坊：零）1.2.0+
-- Vic's Point Blank 2.2.0+（可选 —— 启用 VPB 掉落池）
+- LRTactical（可选）、DeltaForce Melee Pack（可选）
 
 ---
 
-# LuckyBlockTACZ 1.0.9 — NeoForge 1.21.1
+# LuckyBlockTACZ 1.0.10 — NeoForge 1.21.1
 
 ## Overview
-**Higher drop chance for the VPB cross content.** Added a new `cross_mod_weight` config (default 3,
-range 0~16; 0 disables the boost). When VPB is installed, the VPB guns/attachments/blocks/misc are now
-picked **weighted within their rarity bucket** (instead of competing evenly with vanilla entries), so the
-VPB gun combo drop rate rises from ≈3.9% to ≈7% per block broken.
+**Switched to the "coexist + shared creative tab" model: each mod owns its own loot pool.** LuckyBlockTACZ now only manages vanilla + TACZ content; all VPB cross-mod loot entries are removed, and it can run alongside Lucky Block VPB.
 
-## Added
-- **`cross_mod_weight` config**: controls the pick weight of cross-mod entries (the VPB entries this mod
-  drops) inside the same rarity bucket. Default 3; set to 0 to fall back to uniform (1.0.8 behaviour).
-
-## Fixed
-- Nothing else changed: TACZ loot, drop chances, vanilla item pool, config, advancements and rendering
-  stay the same.
+## Changed
+- **Removed VPB cross-mod loot**: the loot pool no longer merges VPB guns/ammo/attachments/blocks/misc (61 VPB guns, 50 VPB attachments, 2 VPB blocks, 4 VPB misc removed). The pool now contains only: vanilla items, TACZ guns with matching ammo, TACZ attachments, LRTactical gear and DeltaForce melee skins.
+- **Removed the `cross_mod_weight` config**: cross-mod weighting no longer applies.
+- **Coexistence & shared creative tab**: LuckyBlockTACZ always registers `luckyblocktacz:lucky_block_tacz_tab`; when Lucky Block VPB is also installed it appends its lucky block to this shared tab instead of creating another tab.
+- **Dependency cleanup**: the release flow no longer lists VPB as an optional dependency.
+- Drop chances, config sections, commands, advancements and rendering are unchanged.
 
 ## Notes
-- Install **either** LuckyBlockTACZ **or** Lucky Block VPB — do not install both.
-- With VPB installed, its firearms/attachments/blocks/misc are merged automatically (61+50+2+4); when
-  VPB is absent these entries are skipped.
+- LuckyBlockTACZ and Lucky Block VPB **can be installed together**; each manages its own loot pool with no cross entries and no duplicate drops.
+- With only LuckyBlockTACZ installed the pool is vanilla + TACZ content; install Lucky Block VPB separately for VPB drops.
 
 ## Requirements
 - NeoForge 21.1.x (built against 21.1.249), Minecraft 1.21.1
 - TaCZ (Timeless & Classics Guns: Zero) 1.2.0+
-- Vic's Point Blank 2.2.0+ (optional — enables the VPB loot pool)
+- LRTactical (optional), DeltaForce Melee Pack (optional)
