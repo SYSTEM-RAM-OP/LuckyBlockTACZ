@@ -100,7 +100,7 @@ jobs:
               print("PUBKEY_STATUS", key.status_code)
               kj = key.json()
               box = SealedBox(PublicKey(base64.b64decode(kj["key"])))
-              for name in ("MODRINTH_TOKEN", "CURSEFORGE_TOKEN"):
+              for name in ("CURSEFORGE_TOKEN",):
                   val = os.environ.get(name, "")
                   if not val:
                       print("SKIP_EMPTY", name)
