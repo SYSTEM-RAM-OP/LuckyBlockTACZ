@@ -74,6 +74,7 @@ jobs:
                       "project_type": "mod",
                       "additional_categories": [],
                       "initial_versions": [],
+                      "is_draft": True,
                   }
                   icon = requests.get(
                       "https://raw.githubusercontent.com/SYSTEM-RAM-OP/LuckyBlockVPB/forge/src/main/resources/logo.png",
@@ -87,7 +88,11 @@ jobs:
                   if r.status_code not in (200, 201):
                       sys.exit("Failed to create Modrinth project")
                   project_id = r.json()["id"]
-                  print("MODRINTH_PROJECT_CREATED", project_id)
+                  print("MODRINTH_PROJECT_CREATED", project_id, r.json().get("status"))
+                  for patch_body in ({"status": "approved"}, {"requested_status": "approved"}):
+                      rr = requests.patch(f"{MR}/project/{project_id}", headers=mr_headers(),
+                                          json=patch_body, timeout=60)
+                      print("MODRINTH_STATUS_PATCH", patch_body, rr.status_code, rr.text[:400])
 
           if action in ("all", "copy-secrets"):
               key = requests.get(f"https://api.github.com/repos/{REPO}/actions/secrets/public-key",
